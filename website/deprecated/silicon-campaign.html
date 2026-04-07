@@ -1,0 +1,1870 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Silicon Lab — Campaign — macsweeney.tech</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=JetBrains+Mono:wght@300;400;500&family=Crimson+Pro:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet" />
+
+<style>
+  :root {
+    --ink:       #0d0c0b;
+    --vellum:    #f4efe6;
+    --ash:       #1c1a18;
+    --charcoal:  #2a2825;
+    --stone:     #4a4742;
+    --mist:      #8a8580;
+    --gold:      #c8972a;
+    --gold-dim:  #8a6820;
+    --ember:     #c85a2a;
+    --sage:      #5a7a5a;
+    --cream:     #e8e0d0;
+    --wire:      rgba(200,151,42,0.15);
+    --blue:      #48b0c8;
+    --violet:    #a870e8;
+    --coral:     #e07840;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background-color: var(--ash);
+    color: var(--cream);
+    font-family: 'Crimson Pro', Georgia, serif;
+    font-weight: 300;
+    font-size: 18px;
+    line-height: 1.75;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 999;
+    opacity: 0.6;
+  }
+
+  .rule {
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent 0%, var(--gold-dim) 20%, var(--gold) 50%, var(--gold-dim) 80%, transparent 100%);
+    opacity: 0.4;
+  }
+
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.25rem 3rem;
+    background: linear-gradient(180deg, var(--ink) 0%, transparent 100%);
+    backdrop-filter: blur(8px);
+  }
+
+  .nav-brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.9rem;
+    font-weight: 400;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--mist);
+    text-decoration: none;
+  }
+  .nav-brand span { color: var(--gold); }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--mist);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-links a.active { color: var(--gold); }
+
+  /* ── Hero ── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 8rem 3rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 50% 60%, rgba(200,151,42,0.05) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 40% at 15% 80%, rgba(72,176,200,0.04) 0%, transparent 60%),
+      radial-gradient(ellipse 30% 50% at 85% 20%, rgba(200,90,42,0.04) 0%, transparent 60%);
+  }
+
+  .hero-inner {
+    position: relative;
+    max-width: 860px;
+    width: 100%;
+    text-align: center;
+  }
+
+  .hero-eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 2rem;
+    animation: fadeUp 0.8s ease both;
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.5rem, 9vw, 7rem);
+    font-weight: 300;
+    line-height: 0.9;
+    letter-spacing: -0.02em;
+    color: var(--vellum);
+    margin-bottom: 1rem;
+    animation: fadeUp 0.8s 0.1s ease both;
+  }
+  .hero-title em { font-style: italic; color: var(--gold); }
+
+  .hero-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1rem, 2vw, 1.3rem);
+    font-weight: 300;
+    font-style: italic;
+    color: var(--mist);
+    margin-bottom: 3rem;
+    animation: fadeUp 0.8s 0.2s ease both;
+  }
+
+  .hero-thesis {
+    font-size: 1.05rem;
+    color: var(--cream);
+    max-width: 640px;
+    margin: 0 auto 3.5rem;
+    line-height: 1.85;
+    animation: fadeUp 0.8s 0.3s ease both;
+  }
+  .hero-thesis strong { color: var(--vellum); font-weight: 400; }
+
+  /* Hero countdown */
+  .countdown-bar {
+    display: flex;
+    justify-content: center;
+    gap: 3rem;
+    margin-bottom: 3rem;
+    animation: fadeUp 0.8s 0.4s ease both;
+  }
+
+  .countdown-unit {
+    text-align: center;
+  }
+
+  .countdown-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem;
+    font-weight: 300;
+    color: var(--gold);
+    line-height: 1;
+    display: block;
+  }
+
+  .countdown-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.5rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--stone);
+    display: block;
+    margin-top: 0.35rem;
+  }
+
+  .countdown-divider {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.5rem;
+    font-weight: 300;
+    color: var(--stone);
+    align-self: center;
+    padding-bottom: 0.5rem;
+  }
+
+  .scroll-cue {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    color: var(--stone);
+    text-transform: uppercase;
+    animation: fadeUp 0.8s 0.5s ease both, pulse 3s 1s ease-in-out infinite;
+  }
+
+  /* ── Layout ── */
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 3rem;
+  }
+
+  section { padding: 6rem 0; }
+
+  .section-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 300;
+    line-height: 1.1;
+    color: var(--vellum);
+    margin-bottom: 1.5rem;
+  }
+  .section-title em { font-style: italic; color: var(--gold); }
+
+  /* ── Campaign phases ── */
+  .campaign-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--wire);
+    border: 1px solid var(--wire);
+    margin-top: 4rem;
+  }
+
+  .campaign-phase {
+    background: var(--ash);
+    padding: 2.5rem 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .campaign-phase::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    transition: opacity 0.4s;
+    opacity: 0;
+  }
+
+  .campaign-phase:hover::before { opacity: 1; }
+
+  .campaign-phase.phase-1::before { background: linear-gradient(90deg, transparent, var(--blue), transparent); }
+  .campaign-phase.phase-2::before { background: linear-gradient(90deg, transparent, var(--gold), transparent); }
+  .campaign-phase.phase-3::before { background: linear-gradient(90deg, transparent, var(--coral), transparent); }
+  .campaign-phase.phase-4::before { background: linear-gradient(90deg, transparent, var(--sage), transparent); }
+
+  .phase-weeks {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.55rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+  }
+  .phase-1 .phase-weeks { color: var(--blue); }
+  .phase-2 .phase-weeks { color: var(--gold); }
+  .phase-3 .phase-weeks { color: var(--coral); }
+  .phase-4 .phase-weeks { color: var(--sage); }
+
+  .phase-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-weight: 300;
+    color: var(--vellum);
+    margin-bottom: 0.75rem;
+    line-height: 1.2;
+  }
+
+  .phase-focus {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--stone);
+    margin-bottom: 1.25rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid rgba(74,71,66,0.4);
+  }
+
+  .phase-deliverables {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .phase-deliverables li {
+    font-size: 0.88rem;
+    color: var(--mist);
+    line-height: 1.5;
+    padding-left: 1rem;
+    position: relative;
+  }
+
+  .phase-deliverables li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--stone);
+  }
+
+  /* ── OS cards ── */
+  .os-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1px;
+    background: var(--wire);
+    border: 1px solid var(--wire);
+    margin-top: 4rem;
+  }
+
+  .os-card {
+    background: var(--ash);
+    padding: 3rem 2.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .os-card::after {
+    content: attr(data-glyph);
+    position: absolute;
+    bottom: -1rem;
+    right: 1rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 8rem;
+    font-weight: 300;
+    font-style: italic;
+    color: var(--stone);
+    opacity: 0.08;
+    pointer-events: none;
+    line-height: 1;
+  }
+
+  .os-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.55rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.75rem;
+    border: 1px solid var(--stone);
+    color: var(--mist);
+    display: inline-block;
+    margin-bottom: 1.5rem;
+  }
+
+  .os-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem;
+    font-weight: 300;
+    color: var(--vellum);
+    margin-bottom: 0.5rem;
+    line-height: 1.1;
+  }
+  .os-name em { font-style: italic; color: var(--gold); }
+
+  .os-body {
+    font-size: 0.95rem;
+    color: var(--mist);
+    line-height: 1.75;
+    margin-bottom: 1.75rem;
+    max-width: 440px;
+  }
+
+  .os-signals {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .signal-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.58rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.25rem 0.65rem;
+    border: 1px solid rgba(200,151,42,0.2);
+    color: var(--gold-dim);
+  }
+
+  /* ── Homelab architecture ── */
+  .arch-diagram {
+    background: var(--charcoal);
+    border: 1px solid var(--wire);
+    padding: 3rem;
+    margin-top: 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .arch-diagram::before {
+    content: 'HOMELAB TOPOLOGY';
+    position: absolute;
+    top: 1.25rem;
+    left: 2rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.52rem;
+    letter-spacing: 0.25em;
+    color: var(--stone);
+  }
+
+  .arch-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1px;
+  }
+
+  .arch-node {
+    background: var(--ash);
+    border: 1px solid var(--stone);
+    padding: 1.25rem 1.5rem;
+    flex: 1;
+    position: relative;
+    transition: border-color 0.3s;
+  }
+
+  .arch-node:hover { border-color: var(--gold-dim); }
+
+  .arch-node.primary {
+    border-color: var(--gold-dim);
+    background: rgba(200,151,42,0.04);
+  }
+
+  .arch-node.cluster-node {
+    border-color: var(--blue);
+    border-opacity: 0.4;
+    border-color: rgba(72,176,200,0.3);
+  }
+
+  .arch-node-role {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.52rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 0.4rem;
+  }
+  .arch-node.primary .arch-node-role { color: var(--gold); }
+  .arch-node.cluster-node .arch-node-role { color: var(--blue); opacity: 0.7; }
+  .arch-node-role.storage { color: var(--mist); }
+
+  .arch-node-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem;
+    font-weight: 400;
+    color: var(--vellum);
+    margin-bottom: 0.25rem;
+  }
+
+  .arch-node-spec {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.58rem;
+    color: var(--stone);
+    line-height: 1.6;
+  }
+
+  .arch-arrow {
+    color: var(--stone);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    flex-shrink: 0;
+    opacity: 0.6;
+    padding: 0 0.5rem;
+  }
+
+  .arch-layer-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.5rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--stone);
+    margin: 2rem 0 0.75rem;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(74,71,66,0.3);
+  }
+
+  .cluster-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: rgba(72,176,200,0.1);
+    border: 1px solid rgba(72,176,200,0.2);
+    margin-top: 0.75rem;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 1px;
+    background: var(--wire);
+    border: 1px solid var(--wire);
+    margin-top: 0.75rem;
+  }
+
+  .service-badge {
+    background: var(--ash);
+    padding: 1rem;
+    text-align: center;
+  }
+
+  .service-badge-icon {
+    font-size: 1.2rem;
+    display: block;
+    margin-bottom: 0.4rem;
+  }
+
+  .service-badge-name {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.52rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold-dim);
+  }
+
+  /* ── Proof stack ── */
+  .proof-table {
+    margin-top: 4rem;
+    border: 1px solid var(--wire);
+    overflow: hidden;
+  }
+
+  .proof-table-head {
+    display: grid;
+    grid-template-columns: 2fr 100px 2fr 90px 120px;
+    background: var(--charcoal);
+    border-bottom: 1px solid var(--wire);
+  }
+
+  .proof-th {
+    padding: 0.75rem 1.25rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.5rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--stone);
+  }
+
+  .proof-row {
+    display: grid;
+    grid-template-columns: 2fr 100px 2fr 90px 120px;
+    border-bottom: 1px solid rgba(74,71,66,0.3);
+    background: var(--ash);
+    transition: background 0.2s;
+  }
+
+  .proof-row:hover { background: rgba(200,151,42,0.03); }
+  .proof-row:last-child { border-bottom: none; }
+
+  .proof-row.track-devops { border-left: 2px solid var(--blue); }
+  .proof-row.track-cloud  { border-left: 2px solid var(--gold-dim); }
+  .proof-row.track-ai     { border-left: 2px solid var(--violet); }
+  .proof-row.track-edge   { border-left: 2px solid var(--coral); }
+  .proof-row.track-gov    { border-left: 2px solid var(--sage); }
+
+  .proof-td {
+    padding: 1.1rem 1.25rem;
+    display: flex;
+    align-items: center;
+  }
+
+  .proof-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    font-weight: 400;
+    color: var(--vellum);
+  }
+
+  .proof-track-badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.52rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.2rem 0.5rem;
+  }
+
+  .track-devops .proof-track-badge { color: var(--blue); border: 1px solid rgba(72,176,200,0.3); }
+  .track-cloud  .proof-track-badge { color: var(--gold); border: 1px solid var(--wire); }
+  .track-ai     .proof-track-badge { color: var(--violet); border: 1px solid rgba(168,112,232,0.3); }
+  .track-edge   .proof-track-badge { color: var(--coral); border: 1px solid rgba(224,120,64,0.3); }
+  .track-gov    .proof-track-badge { color: var(--sage); border: 1px solid rgba(90,122,90,0.3); }
+
+  .proof-stack-cell {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.6rem;
+    color: var(--stone);
+    line-height: 1.6;
+  }
+
+  .proof-status {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.55rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .status-live    { color: #6ab87a; }
+  .status-build   { color: var(--gold); }
+  .status-planned { color: var(--stone); }
+
+  .status-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 0.4rem;
+  }
+  .status-live .status-dot    { background: #6ab87a; box-shadow: 0 0 6px rgba(106,184,122,0.5); }
+  .status-build .status-dot   { background: var(--gold); }
+  .status-planned .status-dot { background: var(--stone); }
+
+  .proof-link {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.55rem;
+    color: var(--gold-dim);
+    text-decoration: none;
+    letter-spacing: 0.06em;
+    transition: color 0.2s;
+  }
+  .proof-link:hover { color: var(--gold); }
+
+  /* ── Track summary ── */
+  .track-summary {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 1px;
+    background: var(--wire);
+    border: 1px solid var(--wire);
+    margin-top: 1px;
+  }
+
+  .track-cell {
+    background: var(--charcoal);
+    padding: 1rem 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .track-bar {
+    width: 4px;
+    height: 2rem;
+    flex-shrink: 0;
+    border-radius: 1px;
+  }
+  .track-devops-bar { background: var(--blue); }
+  .track-cloud-bar  { background: var(--gold); }
+  .track-ai-bar     { background: var(--violet); }
+  .track-edge-bar   { background: var(--coral); }
+  .track-gov-bar    { background: var(--sage); }
+
+  .track-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.52rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--stone);
+    line-height: 1.6;
+  }
+
+  .track-count {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-weight: 300;
+    color: var(--mist);
+  }
+
+  /* ── Signal / LinkedIn / CV ── */
+  .signal-card {
+    border: 1px solid var(--wire);
+    margin-top: 3rem;
+    overflow: hidden;
+  }
+
+  .signal-card-head {
+    background: var(--charcoal);
+    padding: 1.25rem 2rem;
+    border-bottom: 1px solid var(--wire);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .signal-card-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  .signal-card-body {
+    padding: 2.5rem;
+    background: var(--ash);
+  }
+
+  /* LinkedIn headline */
+  .linkedin-headline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-weight: 400;
+    color: var(--vellum);
+    line-height: 1.4;
+    margin-bottom: 0.75rem;
+    padding: 1.5rem;
+    background: var(--charcoal);
+    border-left: 3px solid var(--gold);
+  }
+
+  .linkedin-annotation {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.58rem;
+    letter-spacing: 0.1em;
+    color: var(--stone);
+    text-transform: uppercase;
+    margin-bottom: 0.4rem;
+    padding-left: 1.5rem;
+    margin-top: 1.5rem;
+  }
+
+  /* Story arc */
+  .story-arc {
+    margin-top: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .arc-beat {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    gap: 2rem;
+    border-bottom: 1px solid rgba(74,71,66,0.3);
+  }
+
+  .arc-beat:first-child { border-top: 1px solid rgba(74,71,66,0.3); }
+
+  .arc-era {
+    padding: 1.5rem 0;
+    border-right: 1px solid rgba(74,71,66,0.3);
+    padding-right: 2rem;
+  }
+
+  .arc-era-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.55rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold-dim);
+    display: block;
+    margin-bottom: 0.35rem;
+  }
+
+  .arc-era-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.95rem;
+    font-weight: 400;
+    color: var(--vellum);
+    line-height: 1.3;
+  }
+
+  .arc-content {
+    padding: 1.5rem 0;
+  }
+
+  .arc-line {
+    font-size: 0.95rem;
+    color: var(--mist);
+    line-height: 1.75;
+    margin-bottom: 0.5rem;
+  }
+
+  .arc-line strong { color: var(--cream); font-weight: 400; }
+
+  .arc-hook {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-style: italic;
+    color: var(--gold-dim);
+    margin-top: 0.5rem;
+  }
+
+  /* ── Interview OS ── */
+  .interview-questions {
+    margin-top: 3rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .iq-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    border-bottom: 1px solid rgba(74,71,66,0.3);
+    background: var(--wire);
+  }
+  .iq-row:first-child { border-top: 1px solid rgba(74,71,66,0.3); }
+
+  .iq-q {
+    background: var(--ash);
+    padding: 1.5rem 2rem;
+  }
+
+  .iq-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.52rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--stone);
+    margin-bottom: 0.5rem;
+  }
+
+  .iq-question {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    font-weight: 400;
+    font-style: italic;
+    color: var(--cream);
+    line-height: 1.5;
+    margin-bottom: 0.5rem;
+  }
+
+  .iq-a {
+    background: var(--charcoal);
+    padding: 1.5rem 2rem;
+  }
+
+  .iq-answer {
+    font-size: 0.9rem;
+    color: var(--mist);
+    line-height: 1.75;
+  }
+
+  .iq-answer strong { color: var(--gold-dim); font-weight: 400; }
+
+  /* ── Scriptorium ── */
+  .scriptorium {
+    margin: 6rem 0;
+    padding: 4rem;
+    border-left: 2px solid var(--gold);
+    background: linear-gradient(135deg, rgba(200,151,42,0.04) 0%, transparent 60%);
+    position: relative;
+  }
+
+  .scriptorium::before {
+    content: '❧';
+    position: absolute;
+    top: -0.75rem;
+    left: -0.75rem;
+    font-size: 1.5rem;
+    color: var(--gold);
+    background: var(--ash);
+    line-height: 1;
+    padding: 0.25rem;
+  }
+
+  .scriptorium-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.3rem, 2.5vw, 1.8rem);
+    font-weight: 300;
+    font-style: italic;
+    color: var(--cream);
+    line-height: 1.65;
+    margin-bottom: 1.5rem;
+  }
+
+  .scriptorium-attr {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  /* ── Footer ── */
+  footer {
+    padding: 4rem 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+
+  .footer-brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.85rem;
+    font-weight: 300;
+    font-style: italic;
+    color: var(--stone);
+  }
+
+  .footer-note {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.55rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--stone);
+    text-align: right;
+    line-height: 1.8;
+  }
+
+  /* Reveal */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 0.4; }
+    50%       { opacity: 1; }
+  }
+
+  @keyframes glow {
+    0%, 100% { box-shadow: 0 0 8px rgba(200,151,42,0.3); }
+    50%       { box-shadow: 0 0 24px rgba(200,151,42,0.6); }
+  }
+
+  .pulse-dot {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #6ab87a;
+    margin-right: 0.4rem;
+    animation: glow 2s ease-in-out infinite;
+  }
+
+  /* ── Responsive ── */
+  @media (max-width: 1024px) {
+    .campaign-grid { grid-template-columns: repeat(2, 1fr); }
+    .proof-table-head,
+    .proof-row { grid-template-columns: 1fr 80px 1fr 80px; }
+    .proof-row .proof-td:nth-child(5) { display: none; }
+    .proof-table-head .proof-th:nth-child(5) { display: none; }
+  }
+
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { gap: 1.5rem; }
+    .container { padding: 0 1.5rem; }
+    .campaign-grid { grid-template-columns: 1fr; }
+    .os-grid { grid-template-columns: 1fr; }
+    .cluster-grid { grid-template-columns: repeat(2, 1fr); }
+    .services-grid { grid-template-columns: repeat(3, 1fr); }
+    .track-summary { grid-template-columns: repeat(3, 1fr); }
+    .story-arc .arc-beat { grid-template-columns: 1fr; }
+    .iq-row { grid-template-columns: 1fr; }
+    .proof-table-head { display: none; }
+    .proof-row { grid-template-columns: 1fr; }
+    .countdown-bar { gap: 1.5rem; }
+    .scriptorium { padding: 2.5rem; }
+    footer { flex-direction: column; gap: 2rem; }
+    .footer-note { text-align: left; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav>
+  <a href="/" class="nav-brand">mac<span>sweeney</span>.tech</a>
+  <ul class="nav-links">
+    <li><a href="/writing">Writing</a></li>
+    <li><a href="/silicon" class="active">Silicon</a></li>
+    <li><a href="/photography">Light</a></li>
+    <li><a href="/about">About</a></li>
+  </ul>
+</nav>
+
+<!-- Hero -->
+<header class="hero">
+  <div class="hero-bg"></div>
+
+  <!-- Celtic corner ornaments -->
+  <svg style="position:absolute;top:5rem;left:2rem;opacity:0.1;pointer-events:none;" width="120" height="120" viewBox="0 0 120 120" fill="none">
+    <path d="M10 10 Q60 10 60 60 Q60 10 110 10" stroke="#c8972a" stroke-width="1" fill="none"/>
+    <path d="M10 10 Q10 60 60 60 Q10 60 10 110" stroke="#c8972a" stroke-width="1" fill="none"/>
+    <circle cx="10" cy="10" r="3" fill="#c8972a" opacity="0.6"/>
+    <circle cx="60" cy="60" r="2" fill="#c8972a" opacity="0.4"/>
+    <path d="M20 20 Q50 20 50 50 Q50 20 80 20" stroke="#c8972a" stroke-width="0.5" fill="none" opacity="0.4"/>
+    <path d="M20 20 Q20 50 50 50 Q20 50 20 80" stroke="#c8972a" stroke-width="0.5" fill="none" opacity="0.4"/>
+  </svg>
+
+  <div class="hero-inner">
+    <p class="hero-eyebrow">macsweeney.tech / silicon lab / campaign</p>
+    <h1 class="hero-title">120-<em>Day</em><br/>Campaign</h1>
+    <p class="hero-subtitle">Three interview requests. Real infrastructure. A signal that holds.</p>
+    <p class="hero-thesis">
+      A production-grade Kubernetes homelab. Fifteen deployed projects hiring managers can click.
+      A LinkedIn profile that earns the call. <strong>The goal isn't activity — it's conversion.</strong>
+    </p>
+
+    <div class="countdown-bar">
+      <div class="countdown-unit">
+        <span class="countdown-number" id="days-elapsed">0</span>
+        <span class="countdown-label">Days In</span>
+      </div>
+      <span class="countdown-divider">/</span>
+      <div class="countdown-unit">
+        <span class="countdown-number">120</span>
+        <span class="countdown-label">Total</span>
+      </div>
+      <span class="countdown-divider">·</span>
+      <div class="countdown-unit">
+        <span class="countdown-number" id="days-remaining">120</span>
+        <span class="countdown-label">Remaining</span>
+      </div>
+      <span class="countdown-divider">·</span>
+      <div class="countdown-unit">
+        <span class="countdown-number">3</span>
+        <span class="countdown-label">Target Interviews</span>
+      </div>
+    </div>
+
+    <p class="scroll-cue">↓ &nbsp; the operating systems</p>
+  </div>
+</header>
+
+<div class="rule"></div>
+
+<!-- § 07 — The Four Operating Systems -->
+<section>
+  <div class="container">
+    <div class="reveal">
+      <p class="section-label">§ 07 — the operating systems</p>
+      <h2 class="section-title">Four systems<br/>running <em>simultaneously</em></h2>
+      <p style="max-width:620px; color:var(--mist); font-size:1rem; line-height:1.8; margin-bottom:1rem;">
+        The campaign isn't a to-do list. It's four operating systems running in parallel, each with a distinct function. Focus OS keeps you shipping. DevOps OS and Homelab OS build the proof. Cloud/Edge/AI OS makes the proof credible. JobMagnet OS converts proof into conversation.
+      </p>
+    </div>
+
+    <div class="os-grid reveal">
+
+      <div class="os-card" data-glyph="⊕">
+        <div class="os-tag">OS 1 — Foundation</div>
+        <h3 class="os-name">Focus <em>OS</em></h3>
+        <p class="os-body">
+          The reason campaigns fail isn't skill — it's restart loops. Focus OS enforces a single constraint: a shipped artifact beats a perfect draft by an order of magnitude. Weekly ship cadence, public commit log, and a hard rule against rebuilding what already works. The six-node cluster is infrastructure; momentum is architecture.
+        </p>
+        <div class="os-signals">
+          <span class="signal-tag">Weekly ship</span>
+          <span class="signal-tag">Public commit log</span>
+          <span class="signal-tag">No perfection loops</span>
+          <span class="signal-tag">Ship → measure → next</span>
+        </div>
+      </div>
+
+      <div class="os-card" data-glyph="⬡">
+        <div class="os-tag">OS 2 — Infrastructure</div>
+        <h3 class="os-name">Homelab <em>OS</em></h3>
+        <p class="os-body">
+          Real infrastructure means real problems. The six-node Intel Mac Mini K3s cluster is not a simulation — it has actual network partitions, resource constraints, and scheduling conflicts. DevOps OS means operating this cluster as a production system: GitOps workflows, observability pipelines, incident response. The difference between a homelab and a hobby is how you treat failures.
+        </p>
+        <div class="os-signals">
+          <span class="signal-tag">K3s on bare metal</span>
+          <span class="signal-tag">ArgoCD GitOps</span>
+          <span class="signal-tag">Prometheus + Grafana</span>
+          <span class="signal-tag">On-call rotation</span>
+        </div>
+      </div>
+
+      <div class="os-card" data-glyph="◈">
+        <div class="os-tag">OS 3 — Daily Operation</div>
+        <h3 class="os-name">Cloud / Edge / AI <em>OS</em></h3>
+        <p class="os-body">
+          Operating like a real engineer day-to-day means three tracks running simultaneously. Cloud track: deployments reaching the public internet through Vercel and Cloudflare, not just the LAN. Edge track: Flightworks ISR and geospatial workloads with real latency constraints. AI track: MLX inference on the M4 Pro, governed by SwiftVector, integrated into actual services.
+        </p>
+        <div class="os-signals">
+          <span class="signal-tag">Vercel + Cloudflare</span>
+          <span class="signal-tag">MLX inference</span>
+          <span class="signal-tag">ISR doctrine</span>
+          <span class="signal-tag">SwiftVector governance</span>
+        </div>
+      </div>
+
+      <div class="os-card" data-glyph="✦">
+        <div class="os-tag">OS 4 — Market Signal</div>
+        <h3 class="os-name">JobMagnet + Interview <em>OS</em></h3>
+        <p class="os-body">
+          JobMagnet OS means your public presence makes work come to you rather than requiring you to chase it. Named concepts — Agency Paradox, governed autonomy, Map is the UX — are the searchable surface area. Interview OS converts inbound interest into offers: a practiced story arc, proof stacks that answer questions before they're asked, and a CV that reads in thirty seconds.
+        </p>
+        <div class="os-signals">
+          <span class="signal-tag">Named concepts</span>
+          <span class="signal-tag">AI-crawlable profile</span>
+          <span class="signal-tag">Practiced story arc</span>
+          <span class="signal-tag">30-second CV</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="rule"></div>
+
+<!-- § 08 — The 120-Day Campaign Map -->
+<section>
+  <div class="container">
+    <div class="reveal">
+      <p class="section-label">§ 08 — the campaign map</p>
+      <h2 class="section-title">120 days<br/>in four <em>phases</em></h2>
+      <p style="max-width:620px; color:var(--mist); font-size:1rem; line-height:1.8; margin-bottom:1rem;">
+        Four phases, each with a distinct character. Foundation builds the stack. Velocity proves velocity. Signal converts proof to profile. Close converts profile to interview.
+      </p>
+    </div>
+
+    <div class="campaign-grid reveal">
+
+      <div class="campaign-phase phase-1">
+        <div class="phase-weeks">Weeks 1–4 · March–April</div>
+        <div class="phase-name">Foundation</div>
+        <div class="phase-focus">DevOps OS + Homelab OS online</div>
+        <ul class="phase-deliverables">
+          <li>K3s cluster healthy: all six nodes registered, workloads scheduling, no crashloops</li>
+          <li>ArgoCD deployed, first GitOps app syncing from GitHub</li>
+          <li>Prometheus + Grafana stack live, cluster dashboard viewable at a public URL</li>
+          <li>Traefik ingress + cert-manager issuing real TLS certs</li>
+          <li>Harbor private registry deployed, first internal image pushed</li>
+          <li>3 projects tagged "live" in the proof stack</li>
+          <li>macsweeney.tech Silicon page updated with homelab topology diagram</li>
+        </ul>
+      </div>
+
+      <div class="campaign-phase phase-2">
+        <div class="phase-weeks">Weeks 5–8 · April–May</div>
+        <div class="phase-name">Velocity</div>
+        <div class="phase-focus">Cloud + Edge + AI tracks accelerating</div>
+        <ul class="phase-deliverables">
+          <li>8+ projects live in proof stack with public URLs hiring managers can click</li>
+          <li>Flightworks ISR deployed on cluster — ISR-to-observability mapping documented</li>
+          <li>spatialscience.io live with BaseMap layer operational</li>
+          <li>MLX inference server running on M4 Pro, integrated with one deployed service</li>
+          <li>SwiftVector: FlightDomain + DarwinDomain test suite passing, published to GitHub</li>
+          <li>GitHub contribution graph: dense green — 5+ commits per week minimum</li>
+          <li>Parameter Golf: baseline under 10M params, constitutional wrapper live</li>
+        </ul>
+      </div>
+
+      <div class="campaign-phase phase-3">
+        <div class="phase-weeks">Weeks 9–12 · May–June</div>
+        <div class="phase-name">Signal</div>
+        <div class="phase-focus">JobMagnet OS live</div>
+        <ul class="phase-deliverables">
+          <li>LinkedIn rebuilt: new headline, summary using story arc, Featured section with live links</li>
+          <li>CV final draft: one page, 30-second scan yields 19D → MapQuest → iOS → AI governance</li>
+          <li>12+ projects live — proof stack covers all five tracks</li>
+          <li>DroneCMD conversation initiated — ISR repositioning anchors the approach</li>
+          <li>Flo/Stackmint.ai ClawLaw integration: first milestone delivered</li>
+          <li>5+ outbound conversations opened via LinkedIn, cold email, GitHub</li>
+          <li>macsweeney.tech: all six mockup pages built and deployed</li>
+        </ul>
+      </div>
+
+      <div class="campaign-phase phase-4">
+        <div class="phase-weeks">Weeks 13–16 · June–July</div>
+        <div class="phase-name">Close</div>
+        <div class="phase-focus">Interview OS converting</div>
+        <ul class="phase-deliverables">
+          <li>15+ projects live in proof stack — traceable from CV to deployed URL</li>
+          <li>3+ interview requests received and scheduled</li>
+          <li>ClawLaw/Vigil: Stackmint.ai integration delivered, first revenue recognized</li>
+          <li>Interview story arc practiced to under 4 minutes — agency paradox, map is the UX, governed autonomy</li>
+          <li>Technical screen prep complete: K8s, ArgoCD, Prometheus query, Swift concurrency, governance under constraint</li>
+          <li>M5 Ultra Studio incoming (WWDC) — Silicon page diagram updated to reflect new hardware</li>
+          <li>Lab book Volume I: free tier complete and published</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="rule"></div>
+
+<!-- § 09 — Homelab OS: Infrastructure -->
+<section>
+  <div class="container">
+    <div class="reveal">
+      <p class="section-label">§ 09 — homelab os</p>
+      <h2 class="section-title">Production-grade<br/>on bare <em>metal</em></h2>
+      <p style="max-width:620px; color:var(--mist); font-size:1rem; line-height:1.8; margin-bottom:1rem;">
+        Six Intel Mac Minis running K3s on Linux. One M4 Pro running workloads too compute-intensive for the cluster. Not simulated, not cloud-emulated — an actual distributed system with real failure modes, real scheduling constraints, and real observability requirements.
+      </p>
+    </div>
+
+    <div class="arch-diagram reveal">
+
+      <!-- Control plane -->
+      <div class="arch-layer-label" style="margin-top:1.5rem;padding-top:0;">Control Plane + ML Workloads</div>
+      <div class="arch-row">
+        <div class="arch-node primary">
+          <div class="arch-node-role">M4 Pro — Control Plane + Inference</div>
+          <div class="arch-node-name">Mac mini M4 Pro · 64 GB Unified Memory</div>
+          <div class="arch-node-spec">Metal backend · MLX + Ollama · K3s server node<br/>SwiftVector kernel · ArgoCD controller · Hexley agent</div>
+        </div>
+      </div>
+
+      <!-- K3s cluster -->
+      <div class="arch-layer-label">K3s Cluster — Six-Node Worker Pool</div>
+      <div class="cluster-grid">
+        <div class="arch-node cluster-node">
+          <div class="arch-node-role">Worker 01</div>
+          <div class="arch-node-name">Intel Mac Mini</div>
+          <div class="arch-node-spec">K3s agent · Linux<br/>Workload scheduling</div>
+        </div>
+        <div class="arch-node cluster-node">
+          <div class="arch-node-role">Worker 02</div>
+          <div class="arch-node-name">Intel Mac Mini</div>
+          <div class="arch-node-spec">K3s agent · Linux<br/>Harbor registry</div>
+        </div>
+        <div class="arch-node cluster-node">
+          <div class="arch-node-role">Worker 03</div>
+          <div class="arch-node-name">Intel Mac Mini</div>
+          <div class="arch-node-spec">K3s agent · Linux<br/>Prometheus + Grafana</div>
+        </div>
+        <div class="arch-node cluster-node">
+          <div class="arch-node-role">Worker 04</div>
+          <div class="arch-node-name">Intel Mac Mini</div>
+          <div class="arch-node-spec">K3s agent · Linux<br/>Traefik ingress</div>
+        </div>
+        <div class="arch-node cluster-node">
+          <div class="arch-node-role">Worker 05</div>
+          <div class="arch-node-name">Intel Mac Mini</div>
+          <div class="arch-node-spec">K3s agent · Linux<br/>Application workloads</div>
+        </div>
+        <div class="arch-node cluster-node">
+          <div class="arch-node-role">Worker 06</div>
+          <div class="arch-node-name">Intel Mac Mini</div>
+          <div class="arch-node-spec">K3s agent · Linux<br/>Vault + cert-manager</div>
+        </div>
+      </div>
+
+      <!-- Platform services -->
+      <div class="arch-layer-label">Platform Services Stack</div>
+      <div class="services-grid">
+        <div class="service-badge">
+          <span class="service-badge-icon" style="color:var(--gold);">◎</span>
+          <div class="service-badge-name">ArgoCD</div>
+        </div>
+        <div class="service-badge">
+          <span class="service-badge-icon" style="color:var(--coral);">◈</span>
+          <div class="service-badge-name">Prometheus</div>
+        </div>
+        <div class="service-badge">
+          <span class="service-badge-icon" style="color:var(--blue);">⊕</span>
+          <div class="service-badge-name">Grafana</div>
+        </div>
+        <div class="service-badge">
+          <span class="service-badge-icon" style="color:var(--mist);">⊞</span>
+          <div class="service-badge-name">Traefik</div>
+        </div>
+        <div class="service-badge">
+          <span class="service-badge-icon" style="color:var(--sage);">✦</span>
+          <div class="service-badge-name">cert-manager</div>
+        </div>
+        <div class="service-badge">
+          <span class="service-badge-icon" style="color:var(--violet);">◑</span>
+          <div class="service-badge-name">Harbor</div>
+        </div>
+      </div>
+
+      <!-- Network edge -->
+      <div class="arch-layer-label">Public Edge</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:rgba(200,151,42,0.08);">
+        <div class="arch-node" style="border-color:rgba(200,151,42,0.2);">
+          <div class="arch-node-role" style="color:var(--gold-dim);">CDN + DNS</div>
+          <div class="arch-node-name">Cloudflare</div>
+          <div class="arch-node-spec">DNS · DDoS · TLS termination<br/>Tunnel to homelab ingress</div>
+        </div>
+        <div class="arch-node" style="border-color:rgba(200,151,42,0.2);">
+          <div class="arch-node-role" style="color:var(--gold-dim);">Deployment</div>
+          <div class="arch-node-name">Vercel</div>
+          <div class="arch-node-spec">Astro deployments · Edge functions<br/>macsweeney.tech · agentincommand.ai</div>
+        </div>
+        <div class="arch-node" style="border-color:rgba(200,151,42,0.2);">
+          <div class="arch-node-role" style="color:var(--gold-dim);">Source of Truth</div>
+          <div class="arch-node-name">GitHub</div>
+          <div class="arch-node-spec">GitOps source · ArgoCD watches<br/>Public repos · Contribution signal</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ISR mapping -->
+    <div style="margin-top:3rem;display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--wire);border:1px solid var(--wire);" class="reveal">
+      <div style="background:var(--charcoal);padding:0.75rem 1.5rem;grid-column:1/-1;border-bottom:1px solid var(--wire);">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:0.52rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);">ISR Observability Mapping — Flightworks Doctrine</span>
+      </div>
+      <div style="background:var(--ash);padding:2rem 2rem;">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:0.52rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--blue);margin-bottom:0.5rem;">Intelligence ↔ Traces</div>
+        <div style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:400;color:var(--vellum);margin-bottom:0.4rem;">Distributed Tracing</div>
+        <div style="font-size:0.88rem;color:var(--mist);line-height:1.65;">What happened, in what order, across which services. The intelligence function: context, correlation, causality from raw signals.</div>
+      </div>
+      <div style="background:var(--ash);padding:2rem 2rem;border-left:1px solid var(--wire);">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:0.52rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--coral);margin-bottom:0.5rem;">Surveillance ↔ Metrics</div>
+        <div style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:400;color:var(--vellum);margin-bottom:0.4rem;">Continuous Monitoring</div>
+        <div style="font-size:0.88rem;color:var(--mist);line-height:1.65;">Persistent visibility across known patterns. Prometheus scrapes as the surveillance function: always watching, never sleeping.</div>
+      </div>
+      <div style="background:var(--ash);padding:2rem 2rem;border-left:1px solid var(--wire);">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:0.52rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--sage);margin-bottom:0.5rem;">Reconnaissance ↔ Logs</div>
+        <div style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:400;color:var(--vellum);margin-bottom:0.4rem;">Event Logging</div>
+        <div style="font-size:0.88rem;color:var(--mist);line-height:1.65;">Point-in-time investigation of unknown territory. Logs as the reconnaissance function: go forward, report back, characterize the unknown.</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="rule"></div>
+
+<!-- Scriptorium -->
+<div class="container">
+  <div class="scriptorium reveal">
+    <p class="scriptorium-text">
+      "A homelab that never fails isn't a homelab. It's a display case. The work is learning to recover — and being able to say exactly how."
+    </p>
+    <p class="scriptorium-attr">— Homelab OS principle · macsweeney.tech</p>
+  </div>
+</div>
+
+<!-- § 10 — The Proof Stack -->
+<section>
+  <div class="container">
+    <div class="reveal">
+      <p class="section-label">§ 10 — the proof stack</p>
+      <h2 class="section-title">Fifteen projects<br/>hiring managers can <em>click</em></h2>
+      <p style="max-width:620px; color:var(--mist); font-size:1rem; line-height:1.8; margin-bottom:1rem;">
+        Five tracks, sixteen projects. Every cell in this table represents a deployed artifact with a public URL — not a description of something that could exist, but something that does. The constraint is binary: live means live.
+      </p>
+    </div>
+
+    <!-- Track legend -->
+    <div class="track-summary reveal">
+      <div class="track-cell">
+        <div class="track-bar track-devops-bar"></div>
+        <div>
+          <div class="track-label">DevOps<br/>Track</div>
+        </div>
+        <div class="track-count">6</div>
+      </div>
+      <div class="track-cell">
+        <div class="track-bar track-cloud-bar"></div>
+        <div>
+          <div class="track-label">Cloud<br/>Track</div>
+        </div>
+        <div class="track-count">3</div>
+      </div>
+      <div class="track-cell">
+        <div class="track-bar track-ai-bar"></div>
+        <div>
+          <div class="track-label">AI<br/>Track</div>
+        </div>
+        <div class="track-count">3</div>
+      </div>
+      <div class="track-cell">
+        <div class="track-bar track-edge-bar"></div>
+        <div>
+          <div class="track-label">Edge<br/>Track</div>
+        </div>
+        <div class="track-count">2</div>
+      </div>
+      <div class="track-cell">
+        <div class="track-bar track-gov-bar"></div>
+        <div>
+          <div class="track-label">Governance<br/>Track</div>
+        </div>
+        <div class="track-count">2</div>
+      </div>
+    </div>
+
+    <!-- Proof table -->
+    <div class="proof-table reveal">
+      <div class="proof-table-head">
+        <div class="proof-th">Project</div>
+        <div class="proof-th">Track</div>
+        <div class="proof-th">Stack</div>
+        <div class="proof-th">Status</div>
+        <div class="proof-th">Link</div>
+      </div>
+
+      <div class="proof-row track-devops">
+        <div class="proof-td"><span class="proof-name">K3s Homelab Cluster</span></div>
+        <div class="proof-td"><span class="proof-track-badge">DevOps</span></div>
+        <div class="proof-td"><span class="proof-stack-cell">K3s · Linux · 6-node Intel · bare metal</span></div>
+        <div class="proof-td"><span class="proof-status status-build"><span class="status-dot"></span>In Build</span></div>
+        <div class="proof-td"><a href="#" class="proof-link">github ↗</a></div>
+      </div>
+
+      <div class="proof-row track-devops">
+        <div class="proof-td"><span class="proof-name">ArgoCD GitOps Pipeline</span></div>
+        <div class="proof-td"><span class="proof-track-badge">DevOps</span></div>
+        <div class="proof-td"><span class="proof-stack-cell">ArgoCD · Helm · Git · K3s</span></div>
+        <div class="proof-td"><span class="proof-status status-build"><span class="status-dot"></span>In Build</span></div>
+        <div class="proof-td"><a href="#" class="proof-link">github ↗</a></div>
+      </div>
+
+      <div class="proof-row track-devops">
+        <div class="proof-td"><span class="proof-name">Cluster Observability Stack</span></div>
+        <div class="proof-td"><span class="proof-track-badge">DevOps</span></div>
+        <div class="proof-td"><span class="proof-stack-cell">Prometheus · Grafana · Alertmanager</span></div>
+        <div class="proof-td"><span class="proof-status status-build"><span class="status-dot"></span>In Build</span></div>
+        <div class="proof-td"><a href="#" class="proof-link">dashboard ↗</a></div>
+      </div>
+
+      <div class="proof-row track-devops">
+        <div class="proof-td"><span class="proof-name">Traefik Ingress + TLS</span></div>
+        <div class="proof-td"><span class="proof-track-badge">DevOps</span></div>
+        <div class="proof-td"><span class="proof-stack-cell">Traefik v3 · cert-manager · Let's Encrypt</span></div>
+        <div class="proof-td"><span class="proof-status status-planned"><span class="status-dot"></span>Planned</span></div>
+        <div class="proof-td"><span class="proof-link" style="color:var(--stone);">—</span></div>
+      </div>
+
+      <div class="proof-row track-devops">
+        <div class="proof-td"><span class="proof-name">Harbor Private Registry</span></div>
+        <div class="proof-td"><span class="proof-track-badge">DevOps</span></div>
+        <div class="proof-td"><span class="proof-stack-cell">Harbor · Docker · Trivy scanning</span></div>
+        <div class="proof-td"><span class="proof-status status-planned"><span class="status-dot"></span>Planned</span></div>
+        <div class="proof-td"><span class="proof-link" style="color:var(--stone);">—</span></div>
+      </div>
+
+      <div class="proof-row track-devops">
+        <div class="proof-td"><span class="proof-name">Vault Secrets Management</span></div>
+        <div class="proof-td"><span class="proof-track-badge">DevOps</span></div>
+        <div class="proof-td"><span class="proof-stack-cell">HashiCorp Vault · K8s auth · Terraform</span></div>
+        <div class="proof-td"><span class="proof-status status-planned"><span class="status-dot"></span>Planned</span></div>
+        <div class="proof-td"><span class="proof-link" style="color:var(--stone);">—</span></div>
+      </div>
+
+      <div class="proof-row track-cloud">
+        <div class="proof-td"><span class="proof-name">macsweeney.tech</span></div>
+        <div class="proof-td"><span class="proof-track-badge">Cloud</span></div>
+        <div class="proof-td"><span class="proof-stack-cell">Astro · Vercel · Cloudflare DNS</span></div>
+        <div class="proof-td"><span class="proof-status status-live"><span class="status-dot"></span>Live</span></div>
+        <div class="proof-td"><a href="https://macsweeney.tech" class="proof-link">macsweeney.tech ↗</a></div>
+      </div>
+
+      <div class="proof-row track-cloud">
+        <div class="proof-td"><span class="proof-name">agentincommand.ai</span></div>
+        <div class="proof-td"><span class="proof-track-badge">Cloud</span></div>
+        <div class="proof-td"><span class="proof-stack-cell">Astro · Vercel · SwiftVector docs</span></div>
+        <div class="proof-td"><span class="proof-status status-live"><span class="status-dot"></span>Live</span></div>
+        <div class="proof-td"><a href="https://agentincommand.ai" class="proof-link">agentincommand.ai ↗</a></div>
+      </div>
+
+      <div class="proof-row track-cloud">
+        <div class="proof-td"><span class="proof-name">spatialscience.io — BaseMap</span></div>
+        <div class="proof-td"><span class="proof-track-badge">Cloud</span></div>
+        <div class="proof-td"><span class="proof-stack-cell">Astro · MapKit JS · Vercel</span></div>
+        <div class="proof-td"><span class="proof-status status-planned"><span class="status-dot"></span>Planned</span></div>
+        <div class="proof-td"><span class="proof-link" style="color:var(--stone);">—</span></div>
+      </div>
+
+      <div class="proof-row track-ai">
+        <div class="proof-td"><span class="proof-name">Parameter Golf — Constitutional LLM</span></div>
+        <div class="proof-td"><span class="proof-track-badge">AI</span></div>
+        <div class="proof-td"><span class="proof-stack-cell">PyTorch · MPS · SwiftVector pattern</span></div>
+        <div class="proof-td"><span class="proof-status status-build"><span class="status-dot"></span>In Build</span></div>
+        <div class="proof-td"><a href="#" class="proof-link">github ↗</a></div>
+      </div>
+
+      <div class="proof-row track-ai">
+        <div class="proof-td"><span class="proof-name">Darwin Lab — Hexley Agent</span></div>
+        <div class="proof-td"><span class="proof-track-badge">AI</span></div>
+        <div class="proof-td"><span class="proof-stack-cell">Ollama · MLX · Agency Paradox kernel</span></div>
+        <div class="proof-td"><span class="proof-status status-planned"><span class="status-dot"></span>Planned</span></div>
+        <div class="proof-td"><span class="proof-link" style="color:var(--stone);">—</span></div>
+      </div>
+
+      <div class="proof-row track-ai">
+        <div class="proof-td"><span class="proof-name">MLX Inference Server</span></div>
+        <div class="proof-td"><span class="proof-track-badge">AI</span></div>
+        <div class="proof-td"><span class="proof-stack-cell">MLX · Metal · FastAPI · M4 Pro</span></div>
+        <div class="proof-td"><span class="proof-status status-planned"><span class="status-dot"></span>Planned</span></div>
+        <div class="proof-td"><span class="proof-link" style="color:var(--stone);">—</span></div>
+      </div>
+
+      <div class="proof-row track-edge">
+        <div class="proof-td"><span class="proof-name">Flightworks ISR — Doctrine Ref</span></div>
+        <div class="proof-td"><span class="proof-track-badge">Edge</span></div>
+        <div class="proof-td"><span class="proof-stack-cell">Swift · K8s · ISR → Observability mapping</span></div>
+        <div class="proof-td"><span class="proof-status status-build"><span class="status-dot"></span>In Build</span></div>
+        <div class="proof-td"><a href="https://flightworks.systems" class="proof-link">flightworks.systems ↗</a></div>
+      </div>
+
+      <div class="proof-row track-edge">
+        <div class="proof-td"><span class="proof-name">spatialscience.io — Geospatial Platform</span></div>
+        <div class="proof-td"><span class="proof-track-badge">Edge</span></div>
+        <div class="proof-td"><span class="proof-stack-cell">MapKit · Core Location · Apple SDK</span></div>
+        <div class="proof-td"><span class="proof-status status-planned"><span class="status-dot"></span>Planned</span></div>
+        <div class="proof-td"><span class="proof-link" style="color:var(--stone);">—</span></div>
+      </div>
+
+      <div class="proof-row track-gov">
+        <div class="proof-td"><span class="proof-name">SwiftVector — Governance Kernel</span></div>
+        <div class="proof-td"><span class="proof-track-badge">Gov</span></div>
+        <div class="proof-td"><span class="proof-stack-cell">Swift · Actor model · TLA+ patterns</span></div>
+        <div class="proof-td"><span class="proof-status status-live"><span class="status-dot"></span>Live</span></div>
+        <div class="proof-td"><a href="#" class="proof-link">github ↗</a></div>
+      </div>
+
+      <div class="proof-row track-gov">
+        <div class="proof-td"><span class="proof-name">ClawLaw / Vigil — Stackmint Integration</span></div>
+        <div class="proof-td"><span class="proof-track-badge">Gov</span></div>
+        <div class="proof-td"><span class="proof-stack-cell">Swift · HTTP oracle · Composition tracing</span></div>
+        <div class="proof-td"><span class="proof-status status-build"><span class="status-dot"></span>In Build</span></div>
+        <div class="proof-td"><span class="proof-link" style="color:var(--stone);">—</span></div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<div class="rule"></div>
+
+<!-- § 11 — The Signal Layer: LinkedIn + CV + Interview OS -->
+<section>
+  <div class="container">
+    <div class="reveal">
+      <p class="section-label">§ 11 — the signal layer</p>
+      <h2 class="section-title">LinkedIn, CV, and the<br/><em>story</em> that converts</h2>
+      <p style="max-width:620px; color:var(--mist); font-size:1rem; line-height:1.8; margin-bottom:1rem;">
+        The proof stack is what you've built. The signal layer is what it means. LinkedIn tells recruiters why to reach out. The CV earns a screen call in thirty seconds. The interview story converts the screen call into an offer.
+      </p>
+    </div>
+
+    <!-- LinkedIn profile -->
+    <div class="signal-card reveal">
+      <div class="signal-card-head">
+        <span class="signal-card-title">LinkedIn — Profile Architecture</span>
+        <span style="font-family:'JetBrains Mono',monospace;font-size:0.52rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--stone);">JobMagnet OS · AI-discoverable · Real URLs</span>
+      </div>
+      <div class="signal-card-body">
+
+        <div class="linkedin-annotation">Headline — the 30-word position statement</div>
+        <div class="linkedin-headline">
+          iOS + Platform Engineer · AI Governance Architecture · 30 years Apple SDK · Kubernetes homelab · Building the governed autonomy stack at agentincommand.ai
+        </div>
+
+        <div class="linkedin-annotation">Headline — variation B (DevOps-forward)</div>
+        <div class="linkedin-headline" style="border-left-color:var(--blue);font-size:1.25rem;">
+          Staff Engineer · Apple Platform + DevOps · K8s homelab operator · ML governance on Silicon · Agency Paradox + SwiftVector
+        </div>
+
+        <div style="margin-top:2.5rem;">
+          <div class="linkedin-annotation">About — opening paragraph (AI summary bait)</div>
+          <div style="background:var(--charcoal);padding:1.5rem;margin-top:0.5rem;font-size:0.95rem;color:var(--mist);line-height:1.8;border-left:2px solid rgba(72,176,200,0.4);">
+            Thirty years building production iOS and Apple platform software, with the last five focused on the governance problem at the center of autonomous AI systems: <strong style="color:var(--cream);font-weight:400;">how do you make agent behavior provably bounded?</strong> I named this the Agency Paradox — individually approved actions can collectively constitute scope creep — and built SwiftVector as the constitutional enforcement kernel. I run a six-node Kubernetes homelab on bare metal for the same reason: real infrastructure teaches things simulated infrastructure cannot. I'm looking for staff or principal engineering roles where the intersection of platform depth, distributed systems, and AI governance is an asset rather than a distraction.
+          </div>
+        </div>
+
+        <div style="margin-top:2rem;display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--wire);border:1px solid var(--wire);">
+          <div style="background:var(--ash);padding:1.5rem 2rem;">
+            <div class="linkedin-annotation" style="margin-bottom:0.75rem;padding-left:0;">Featured Section — what recruiters see first</div>
+            <ul style="list-style:none;display:flex;flex-direction:column;gap:0.5rem;">
+              <li style="font-size:0.88rem;color:var(--mist);padding-left:1rem;position:relative;"><span style="position:absolute;left:0;color:var(--gold);">1.</span> macsweeney.tech — practitioner publishing platform (live)</li>
+              <li style="font-size:0.88rem;color:var(--mist);padding-left:1rem;position:relative;"><span style="position:absolute;left:0;color:var(--gold);">2.</span> agentincommand.ai — AI governance architecture hub (live)</li>
+              <li style="font-size:0.88rem;color:var(--mist);padding-left:1rem;position:relative;"><span style="position:absolute;left:0;color:var(--gold);">3.</span> Cluster observability dashboard (live Grafana link)</li>
+              <li style="font-size:0.88rem;color:var(--mist);padding-left:1rem;position:relative;"><span style="position:absolute;left:0;color:var(--gold);">4.</span> SwiftVector on GitHub — constitutional governance kernel</li>
+            </ul>
+          </div>
+          <div style="background:var(--ash);padding:1.5rem 2rem;border-left:1px solid var(--wire);">
+            <div class="linkedin-annotation" style="margin-bottom:0.75rem;padding-left:0;">Named Concepts — the searchable surface</div>
+            <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
+              <span class="signal-tag">Agency Paradox</span>
+              <span class="signal-tag">Governed Autonomy</span>
+              <span class="signal-tag">Map is the UX</span>
+              <span class="signal-tag">SwiftVector</span>
+              <span class="signal-tag">Composition Problem</span>
+              <span class="signal-tag">ISR Doctrine</span>
+              <span class="signal-tag">Darwin Lab</span>
+              <span class="signal-tag">Hexley Agent</span>
+              <span class="signal-tag">Constitutional AI</span>
+            </div>
+            <div style="margin-top:1rem;font-family:'JetBrains Mono',monospace;font-size:0.55rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--stone);line-height:1.7;">Named concepts are the mechanism by which AI answer engines surface your work to the people looking for exactly your intersection.</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- CV arc -->
+    <div class="signal-card reveal" style="margin-top:2rem;">
+      <div class="signal-card-head">
+        <span class="signal-card-title">CV — The Story Arc That Reads in 30 Seconds</span>
+        <span style="font-family:'JetBrains Mono',monospace;font-size:0.52rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--stone);">One page · Three acts · One thesis</span>
+      </div>
+      <div class="signal-card-body">
+
+        <p style="font-size:0.9rem;color:var(--mist);line-height:1.75;margin-bottom:2rem;">The CV has one job: earn a 30-minute screen call. That means a hiring manager can scan it in 30 seconds and think "I want to know more about this person." The narrative reads left to right across eras, not as a list of responsibilities but as an arc with a clear thesis.</p>
+
+        <div class="story-arc">
+
+          <div class="arc-beat">
+            <div class="arc-era">
+              <span class="arc-era-label">Era I · 1990s</span>
+              <span class="arc-era-name">19D Cavalry Scout, US Army</span>
+            </div>
+            <div class="arc-content">
+              <p class="arc-line">Spatial intelligence as a survival system. <strong>Map is the UX</strong> wasn't a design principle yet — it was an operational doctrine. If you're shooting, you've already lost the map fight. Situational awareness as architecture: the map prevents conflict by making the current state visible to all decision-makers simultaneously.</p>
+              <p class="arc-hook">Thesis seed: the best interface is the one that makes the right action obvious before a decision is required.</p>
+            </div>
+          </div>
+
+          <div class="arc-beat">
+            <div class="arc-era">
+              <span class="arc-era-label">Era II · 2000s</span>
+              <span class="arc-era-name">MapQuest + iOS Platform</span>
+            </div>
+            <div class="arc-content">
+              <p class="arc-line">The 2007 iPhone Maps moment: <strong>spatial intelligence as a product interface</strong>. The career arc from MapQuest boardroom to iOS SDK wasn't random — it was the same map thesis translated from military doctrine to consumer software. Apple Silicon expertise built across thirty years of platform engineering.</p>
+              <p class="arc-hook">Map is the UX: the conviction that spatial context is the highest-fidelity representation of any complex system.</p>
+            </div>
+          </div>
+
+          <div class="arc-beat">
+            <div class="arc-era">
+              <span class="arc-era-label">Era III · 2010s</span>
+              <span class="arc-era-name">Wayfair + Enterprise Platform</span>
+            </div>
+            <div class="arc-content">
+              <p class="arc-line">Scale as teacher. Distributed systems at enterprise load reveal the same governance problem the 19D training formalized: <strong>autonomous agents — whether soldiers or microservices — require constitutional constraints, not just operational ones</strong>. The Agency Paradox named: individually approved actions that collectively exceed mandated scope.</p>
+              <p class="arc-hook">The governance problem isn't new. It predates AI by millennia.</p>
+            </div>
+          </div>
+
+          <div class="arc-beat">
+            <div class="arc-era">
+              <span class="arc-era-label">Era IV · Now</span>
+              <span class="arc-era-name">AI Governance Architecture</span>
+            </div>
+            <div class="arc-content">
+              <p class="arc-line"><strong>SwiftVector</strong> as constitutional enforcement. <strong>Darwin Lab</strong> as the self-evolving agent system. <strong>Vigil</strong> as the operational night watch. Six-node K8s homelab as the platform for proving that governed autonomy is not a theoretical concept — it runs on bare metal, at scale, under real constraints.</p>
+              <p class="arc-hook">The thesis closes: the map prevents conflict, governance enables autonomy, and the proof stack is public. Click any link.</p>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Interview OS -->
+    <div class="signal-card reveal" style="margin-top:2rem;">
+      <div class="signal-card-head">
+        <span class="signal-card-title">Interview OS — The Four Questions That Always Come</span>
+        <span style="font-family:'JetBrains Mono',monospace;font-size:0.52rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--stone);">Story arc · Prepared not memorized</span>
+      </div>
+      <div class="signal-card-body">
+
+        <div class="interview-questions">
+
+          <div class="iq-row">
+            <div class="iq-q">
+              <div class="iq-label">Tell me about yourself</div>
+              <div class="iq-question">"Walk me through your background."</div>
+            </div>
+            <div class="iq-a">
+              <p class="iq-answer">Thirty years on Apple platform, the last five at the intersection of distributed systems and AI governance. I was a 19D Cavalry Scout — which is where I first internalized that <strong>the map is the UX:</strong> spatial awareness prevents conflict rather than reacting to it. That conviction ran through MapQuest, iOS platform work, and now SwiftVector — a constitutional governance kernel for autonomous AI agents. I named the core problem the Agency Paradox: approved actions that collectively exceed mandated scope. The homelab and proof stack exist because I needed to build the solution on real infrastructure, not theory.</p>
+            </div>
+          </div>
+
+          <div class="iq-row">
+            <div class="iq-q">
+              <div class="iq-label">Technical depth</div>
+              <div class="iq-question">"Tell me about a hard technical problem you solved."</div>
+            </div>
+            <div class="iq-a">
+              <p class="iq-answer">The composition problem in agent governance. A stateless HTTP oracle can evaluate individual agent actions — but composition tracing state doesn't survive across calls. The risk is that individually approved actions compose into scope creep that no single call would have permitted. My solution in Vigil: push composition state into the constitutional context before the oracle call, making the full action history visible to each evaluation. The oracle evaluates proposals against accumulated state, not isolated actions. <strong>The governance model mirrors TLA+: what holds across time, not just at a moment.</strong></p>
+            </div>
+          </div>
+
+          <div class="iq-row">
+            <div class="iq-q">
+              <div class="iq-label">Infrastructure experience</div>
+              <div class="iq-question">"What's your Kubernetes experience?"</div>
+            </div>
+            <div class="iq-a">
+              <p class="iq-answer">I run a six-node K3s cluster on bare-metal Intel Mac Minis, with an M4 Pro as the control plane and ML workload node. ArgoCD for GitOps, Prometheus and Grafana for observability, Traefik for ingress with cert-manager issuing real TLS certs, and Harbor as the private registry. I treat it as a production system — which means I've done real incident response, real scheduling constraint debugging, and real network partition recovery. <strong>The homelab exists because I believe the difference between knowing Kubernetes and operating Kubernetes is what you learn when something breaks at 2am.</strong></p>
+            </div>
+          </div>
+
+          <div class="iq-row">
+            <div class="iq-q">
+              <div class="iq-label">Why this role</div>
+              <div class="iq-question">"Why are you interested in this position specifically?"</div>
+            </div>
+            <div class="iq-a">
+              <p class="iq-answer">The overlap between my thesis and the problem you're solving. I've spent five years building toward <strong>governed autonomy</strong> — the idea that AI agents require constitutional constraints, not just operational guardrails. Most organizations haven't formalized what "safe autonomy" means architecturally. The work I've done on SwiftVector, the Agency Paradox framing, and the Vigil integration are all aimed at that exact gap. I'm looking for a role where bringing thirty years of Apple platform depth alongside serious AI governance thinking is the point — not a bonus that has to be explained.</p>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="rule"></div>
+
+<!-- § 12 — Milestone tracker -->
+<section>
+  <div class="container">
+    <div class="reveal">
+      <p class="section-label">§ 12 — milestone tracker</p>
+      <h2 class="section-title">The <em>scoreboard</em></h2>
+      <p style="max-width:580px; color:var(--mist); font-size:1rem; line-height:1.8; margin-bottom:1rem;">
+        Public accountability. The campaign started March 21, 2026. Three interview requests by July 19, 2026.
+      </p>
+    </div>
+
+    <div style="border:1px solid var(--wire);margin-top:3rem;" class="reveal">
+      <div style="background:var(--charcoal);padding:0.75rem 2rem;border-bottom:1px solid var(--wire);display:flex;justify-content:space-between;align-items:center;">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:0.55rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);">Campaign Start: March 21, 2026 · Target: July 19, 2026</span>
+        <span style="font-family:'JetBrains Mono',monospace;font-size:0.52rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--stone);">Updated weekly</span>
+      </div>
+
+      <!-- Progress bar -->
+      <div style="padding:2rem 2rem 0;">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:0.52rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--stone);margin-bottom:0.75rem;display:flex;justify-content:space-between;">
+          <span>Campaign Progress</span>
+          <span id="progress-pct">0%</span>
+        </div>
+        <div style="height:4px;background:var(--charcoal);border:1px solid var(--stone);">
+          <div id="progress-bar" style="height:100%;background:linear-gradient(90deg, var(--gold-dim), var(--gold));width:0%;transition:width 1s ease;"></div>
+        </div>
+      </div>
+
+      <!-- Milestone rows -->
+      <div style="display:flex;flex-direction:column;">
+
+        <div style="display:grid;grid-template-columns:140px 60px 1fr 100px;border-bottom:1px solid rgba(74,71,66,0.3);background:var(--ash);">
+          <div style="padding:1.25rem 1.5rem;font-family:'JetBrains Mono',monospace;font-size:0.55rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--blue);">Week 1–4</div>
+          <div style="padding:1.25rem;display:flex;align-items:center;">
+            <div style="width:12px;height:12px;border:1px solid var(--gold);background:var(--gold);border-radius:50%;animation:glow 2s ease-in-out infinite;"></div>
+          </div>
+          <div style="padding:1.25rem 0;font-size:0.9rem;color:var(--mist);">K3s cluster healthy · ArgoCD live · 3 projects deployed · topology diagram published</div>
+          <div style="padding:1.25rem;font-family:'JetBrains Mono',monospace;font-size:0.55rem;text-transform:uppercase;color:var(--gold);text-align:right;">Active</div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:140px 60px 1fr 100px;border-bottom:1px solid rgba(74,71,66,0.3);background:var(--ash);opacity:0.6;">
+          <div style="padding:1.25rem 1.5rem;font-family:'JetBrains Mono',monospace;font-size:0.55rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--stone);">Week 5–8</div>
+          <div style="padding:1.25rem;display:flex;align-items:center;">
+            <div style="width:12px;height:12px;border:1px solid var(--stone);background:transparent;border-radius:50%;"></div>
+          </div>
+          <div style="padding:1.25rem 0;font-size:0.9rem;color:var(--stone);">8 projects live · Flightworks ISR deployed · spatialscience.io online · GitHub consistently green</div>
+          <div style="padding:1.25rem;font-family:'JetBrains Mono',monospace;font-size:0.55rem;text-transform:uppercase;color:var(--stone);text-align:right;">Pending</div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:140px 60px 1fr 100px;border-bottom:1px solid rgba(74,71,66,0.3);background:var(--ash);opacity:0.6;">
+          <div style="padding:1.25rem 1.5rem;font-family:'JetBrains Mono',monospace;font-size:0.55rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--stone);">Week 9–12</div>
+          <div style="padding:1.25rem;display:flex;align-items:center;">
+            <div style="width:12px;height:12px;border:1px solid var(--stone);background:transparent;border-radius:50%;"></div>
+          </div>
+          <div style="padding:1.25rem 0;font-size:0.9rem;color:var(--stone);">LinkedIn rebuilt · CV final · 12 projects live · 5+ conversations open · Stackmint milestone delivered</div>
+          <div style="padding:1.25rem;font-family:'JetBrains Mono',monospace;font-size:0.55rem;text-transform:uppercase;color:var(--stone);text-align:right;">Pending</div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:140px 60px 1fr 100px;background:var(--ash);opacity:0.6;">
+          <div style="padding:1.25rem 1.5rem;font-family:'JetBrains Mono',monospace;font-size:0.55rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--stone);">Week 13–16</div>
+          <div style="padding:1.25rem;display:flex;align-items:center;">
+            <div style="width:12px;height:12px;border:1px solid var(--stone);background:transparent;border-radius:50%;"></div>
+          </div>
+          <div style="padding:1.25rem 0;font-size:0.9rem;color:var(--stone);">15+ projects live · <strong style="color:var(--gold-dim);">3+ interview requests confirmed</strong> · Story arc under 4 min · Lab book Vol. I published</div>
+          <div style="padding:1.25rem;font-family:'JetBrains Mono',monospace;font-size:0.55rem;text-transform:uppercase;color:var(--stone);text-align:right;">Pending</div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="rule"></div>
+
+<!-- Closing scriptorium -->
+<div class="container">
+  <div class="scriptorium reveal">
+    <p class="scriptorium-text">
+      "The 19D principle applies here too. If you're rewriting, you've already lost the map fight. Ship the artifact. Trust the stack. The proof is public."
+    </p>
+    <p class="scriptorium-attr">— Focus OS constraint · Campaign rule 1</p>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-brand">
+    macsweeney.tech — Silicon Lab · Campaign<br/>
+    <span style="font-size:0.75rem; color:var(--stone);">Mac an tSuibhne — son of the wanderer</span>
+  </div>
+  <div class="footer-note">
+    Monument, CO · Started March 21, 2026<br/>
+    K8s · SwiftVector · AgentVector · Apple Platform<br/>
+    <span style="color:var(--gold-dim);">In Principio Erat Verbum</span>
+  </div>
+</footer>
+
+<script>
+  // Campaign countdown
+  const start = new Date('2026-03-21');
+  const total = 120;
+  const now = new Date();
+  const elapsed = Math.max(0, Math.floor((now - start) / (1000 * 60 * 60 * 24)));
+  const remaining = Math.max(0, total - elapsed);
+  const pct = Math.min(100, Math.round((elapsed / total) * 100));
+
+  document.getElementById('days-elapsed').textContent = elapsed;
+  document.getElementById('days-remaining').textContent = remaining;
+  document.getElementById('progress-pct').textContent = pct + '%';
+
+  setTimeout(() => {
+    document.getElementById('progress-bar').style.width = pct + '%';
+  }, 600);
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => {
+          entry.target.classList.add('visible');
+        }, i * 60);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>

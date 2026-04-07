@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lab 001 — Inference Benchmark: Apple Silicon vs Discrete GPU · macsweeney.tech</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,500;1,8..60,300;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #FAF8F4;
+  --paper2: #F2EFE8;
+  --paper3: #EAE6DC;
+  --ink: #1A1714;
+  --ink2: #3D3830;
+  --ink3: #6B6358;
+  --ink4: #9C9488;
+  --rule: #DDD8CE;
+  --rule2: #E8E4DC;
+  --amber: #C4861A;
+  --amber-bg: rgba(196,134,26,0.08);
+  --amber-bg2: rgba(196,134,26,0.14);
+  --teal: #1A7A62;
+  --teal-bg: rgba(26,122,98,0.07);
+  --red: #C4341A;
+  --red-bg: rgba(196,52,26,0.07);
+  --serif: 'DM Serif Display', Georgia, serif;
+  --body: 'Source Serif 4', Georgia, serif;
+  --mono: 'DM Mono', 'Courier New', monospace;
+  --max: 820px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 17px;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+  counter-reset: section-counter step-counter;
+}
+
+/* ── PRINT MARKS ── */
+body::before {
+  content: '';
+  display: block;
+  height: 4px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--amber) 0px,
+    var(--amber) 40px,
+    var(--ink) 40px,
+    var(--ink) 80px
+  );
+}
+
+/* ── LAYOUT ── */
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 40px; }
+.rule { height: 1px; background: var(--rule); margin: 0; }
+.thick-rule { height: 3px; background: var(--ink); }
+.double-rule {
+  border-top: 3px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+  padding: 2px 0 0;
+}
+
+/* ── TYPOGRAPHY ── */
+h1 { font-family: var(--serif); font-size: clamp(30px,4vw,52px); font-weight: 400; line-height: 1.1; letter-spacing: -.01em; }
+h2 { font-family: var(--serif); font-size: clamp(22px,3vw,32px); font-weight: 400; line-height: 1.2; }
+h3 { font-family: var(--serif); font-size: 20px; font-weight: 400; line-height: 1.3; }
+h4 { font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink3); margin-bottom: 10px; }
+p { font-size: 17px; line-height: 1.75; color: var(--ink2); }
+p + p { margin-top: 14px; }
+.label { font-family: var(--mono); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink4); }
+.kicker { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--amber); display: block; margin-bottom: 8px; }
+.drop-cap::first-letter {
+  font-family: var(--serif);
+  font-size: 4.2em;
+  line-height: .82;
+  float: left;
+  margin-right: 6px;
+  margin-top: 4px;
+  color: var(--ink);
+}
+
+/* ── NAV / HEADER ── */
+.lab-header {
+  padding: 36px 0 32px;
+  border-bottom: 3px solid var(--ink);
+}
+.lab-id {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--amber);
+  background: var(--amber-bg);
+  border: 1px solid var(--amber);
+  display: inline-block;
+  padding: 4px 12px;
+  margin-bottom: 16px;
+}
+.lab-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  border: 1px solid var(--rule);
+  margin-top: 24px;
+}
+.lab-meta-cell {
+  padding: 12px 16px;
+  border-right: 1px solid var(--rule);
+}
+.lab-meta-cell:last-child { border-right: none; }
+.lab-meta-cell .label { display: block; margin-bottom: 4px; }
+.lab-meta-cell .value { font-family: var(--mono); font-size: 13px; color: var(--ink); }
+
+/* ── SECTION NUMBERING ── */
+.section {
+  padding: 40px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.section-header {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.section-num {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: .08em;
+  color: var(--amber);
+  flex-shrink: 0;
+  min-width: 28px;
+}
+
+/* ── CALLOUT BOXES ── */
+.callout {
+  border-left: 3px solid var(--amber);
+  background: var(--amber-bg);
+  padding: 16px 20px;
+  margin: 20px 0;
+}
+.callout.teal {
+  border-left-color: var(--teal);
+  background: var(--teal-bg);
+}
+.callout.red {
+  border-left-color: var(--red);
+  background: var(--red-bg);
+}
+.callout.ink {
+  border-left-color: var(--ink);
+  background: var(--paper2);
+}
+.callout-title {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--amber);
+  margin-bottom: 8px;
+}
+.callout.teal .callout-title { color: var(--teal); }
+.callout.red .callout-title { color: var(--red); }
+.callout.ink .callout-title { color: var(--ink3); }
+.callout p { font-size: 15px; color: var(--ink2); }
+
+/* ── CONCEPT CARDS ── */
+.concept-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 20px 0;
+}
+.concept-card {
+  background: var(--paper2);
+  border: 1px solid var(--rule);
+  padding: 16px 18px;
+}
+.concept-card h4 { color: var(--amber); margin-bottom: 6px; }
+.concept-card p { font-size: 14px; color: var(--ink3); line-height: 1.6; }
+
+/* ── PROCEDURE STEPS ── */
+.step {
+  display: grid;
+  grid-template-columns: 40px 1fr;
+  gap: 16px;
+  margin-bottom: 20px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--rule2);
+}
+.step:last-child { border-bottom: none; margin-bottom: 0; }
+.step-num {
+  font-family: var(--mono);
+  font-size: 22px;
+  color: var(--rule);
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -.02em;
+}
+.step-content h3 { font-size: 18px; margin-bottom: 8px; }
+.step-content p { font-size: 15px; color: var(--ink3); }
+
+/* ── CODE BLOCKS ── */
+pre, code {
+  font-family: var(--mono);
+  font-size: 12.5px;
+}
+pre {
+  background: var(--ink);
+  color: #E8E4DC;
+  padding: 18px 20px;
+  line-height: 1.8;
+  overflow-x: auto;
+  margin: 16px 0;
+  border-radius: 2px;
+}
+pre .comment { color: #5A5A4A; font-style: italic; }
+pre .cmd { color: #C4861A; }
+pre .output { color: #9C9488; }
+pre .success { color: #2AAB7A; }
+pre .flag { color: #7BAFC4; }
+code {
+  background: var(--paper2);
+  border: 1px solid var(--rule);
+  padding: 2px 6px;
+  font-size: 13px;
+  color: var(--amber);
+}
+
+/* ── MEASUREMENT TABLE ── */
+.measure-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--mono);
+  font-size: 12px;
+  margin: 20px 0;
+}
+.measure-table th {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 10px 14px;
+  text-align: left;
+  font-size: 10px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  font-weight: 400;
+}
+.measure-table td {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--rule);
+  color: var(--ink2);
+  vertical-align: top;
+}
+.measure-table tr:nth-child(even) td { background: var(--paper2); }
+.measure-table .metric { color: var(--amber); }
+.measure-table .why { color: var(--ink3); font-style: italic; font-family: var(--body); font-size: 13px; }
+
+/* ── RECORDING SHEET ── */
+.record-sheet {
+  border: 2px solid var(--ink);
+  margin: 20px 0;
+}
+.record-sheet-header {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 10px 16px;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.record-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--mono);
+  font-size: 12px;
+}
+.record-table th {
+  background: var(--paper2);
+  padding: 9px 12px;
+  text-align: left;
+  font-size: 10px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--ink4);
+  font-weight: 400;
+  border-bottom: 2px solid var(--rule);
+}
+.record-table td {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--rule2);
+  color: var(--ink2);
+  min-width: 80px;
+}
+.record-table td.blank {
+  background: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 4px,
+    var(--rule2) 4px,
+    var(--rule2) 5px
+  );
+  color: transparent;
+}
+.record-table td.model-col { font-weight: 500; color: var(--ink); }
+.record-table td.quant-col { color: var(--amber); }
+.record-table tr:last-child td { border-bottom: none; }
+
+/* ── INTERPRETATION RUBRIC ── */
+.rubric-row {
+  display: grid;
+  grid-template-columns: 48px 1fr 1fr;
+  gap: 0;
+  border: 1px solid var(--rule);
+  margin-bottom: -1px;
+}
+.rubric-row:first-child { border-top: 2px solid var(--ink); }
+.rubric-row:last-child { border-bottom: 2px solid var(--ink); }
+.rubric-num {
+  background: var(--paper2);
+  border-right: 1px solid var(--rule);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--amber);
+  padding: 12px;
+}
+.rubric-cell {
+  padding: 12px 16px;
+  border-right: 1px solid var(--rule);
+  font-size: 14px;
+  color: var(--ink2);
+  line-height: 1.5;
+}
+.rubric-cell:last-child { border-right: none; }
+.rubric-cell strong { color: var(--ink); font-family: var(--mono); font-size: 12px; display: block; margin-bottom: 3px; }
+.rubric-header .rubric-num { background: var(--ink); color: var(--paper); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; }
+.rubric-header .rubric-cell { background: var(--ink); color: var(--paper); font-family: var(--mono); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; }
+
+/* ── REQUIRED READING ── */
+.reading-item {
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--rule2);
+  align-items: start;
+}
+.reading-item:last-child { border-bottom: none; }
+.reading-num {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--amber);
+  padding-top: 2px;
+}
+.reading-title { font-family: var(--serif); font-size: 16px; margin-bottom: 3px; }
+.reading-why { font-size: 13px; color: var(--ink3); line-height: 1.5; }
+
+/* ── FOOTNOTE BAR ── */
+.footnote-bar {
+  border-top: 1px solid var(--rule);
+  padding-top: 16px;
+  margin-top: 32px;
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--ink4);
+  letter-spacing: .04em;
+}
+
+/* ── BLOCKQUOTE ── */
+blockquote {
+  border-left: 2px solid var(--amber);
+  padding-left: 20px;
+  font-style: italic;
+  color: var(--ink3);
+  font-size: 17px;
+  line-height: 1.65;
+  margin: 24px 0;
+}
+
+/* ── VERDICT BOX ── */
+.verdict {
+  background: var(--paper2);
+  border: 2px solid var(--ink);
+  padding: 20px 24px;
+  margin: 24px 0;
+}
+.verdict-label {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--ink4);
+  margin-bottom: 10px;
+}
+.verdict p { font-size: 15px; color: var(--ink2); line-height: 1.65; }
+
+/* ── PILL TAGS ── */
+.tag {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border: 1px solid var(--rule);
+  color: var(--ink4);
+  margin-right: 4px;
+  margin-bottom: 4px;
+}
+.tag.amber { border-color: var(--amber); color: var(--amber); background: var(--amber-bg); }
+.tag.teal { border-color: var(--teal); color: var(--teal); background: var(--teal-bg); }
+
+/* ── FOOTER ── */
+footer {
+  border-top: 3px solid var(--ink);
+  padding: 28px 0 24px;
+  margin-top: 0;
+}
+.footer-inner {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="lab-header">
+  <div class="wrap">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:4px">
+      <span class="label">macsweeney.tech · AI Lab</span>
+      <span class="label">Rev 1.0 · March 2026</span>
+    </div>
+    <div class="thick-rule" style="margin-bottom:24px"></div>
+
+    <span class="lab-id">Lab 001 · AI Lab Series</span>
+    <h1 style="margin-bottom:12px">Inference Benchmark:<br><em style="color:var(--ink3)">Apple Silicon vs Discrete GPU</em></h1>
+    <p style="max-width:580px;font-size:18px;color:var(--ink3);margin-bottom:0">
+      What tokens-per-second actually measures, why most published comparisons are methodologically broken, and how to run a controlled experiment that produces data you can trust.
+    </p>
+
+    <div class="lab-meta-grid" style="margin-top:28px">
+      <div class="lab-meta-cell">
+        <span class="label">Difficulty</span>
+        <span class="value">Intermediate</span>
+      </div>
+      <div class="lab-meta-cell">
+        <span class="label">Duration</span>
+        <span class="value">2–4 hours</span>
+      </div>
+      <div class="lab-meta-cell">
+        <span class="label">Hardware req.</span>
+        <span class="value">2+ machines</span>
+      </div>
+      <div class="lab-meta-cell">
+        <span class="label">Prerequisites</span>
+        <span class="value">Terminal, Ollama</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- MOTIVATION -->
+<div class="wrap section">
+  <div class="section-header">
+    <span class="section-num">00</span>
+    <h2>Why this experiment exists</h2>
+  </div>
+
+  <p class="drop-cap">A video circulated in early 2026 showing a Mac Mini M4 Pro with 64GB of unified memory running a "Qwen 2.5 model" at 38 tokens per second, with a 13-second time-to-first-token. The comparison machine — a Linux box with an NVIDIA RTX 3060 12GB — scored 52 tokens per second. The conclusion drawn: the discrete GPU wins.</p>
+
+  <p>The conclusion is wrong. Not because the numbers are false, but because the numbers are measuring different things. The RTX 3060 almost certainly ran a 7B or 14B parameter model that fit within its 12GB of VRAM. The Mac Mini — signalled by that 13-second load time — was almost certainly running a 32B or 72B model that the 3060 is physically incapable of running at all.</p>
+
+  <blockquote>Comparing tokens-per-second without locking model size and quantization is like comparing lap times without mentioning one car is a motorcycle and the other is a truck. Faster number, completely different task.</blockquote>
+
+  <p>This is not a criticism of the person who made the comparison. It is an endemic problem in AI benchmarking content right now. This lab exists to teach the correct methodology — controlled, reproducible, and honest about what is and is not being measured.</p>
+
+  <div class="callout red">
+    <div class="callout-title">⚠ The error this lab corrects</div>
+    <p>Tokens-per-second is not a hardware performance score. It is a throughput measurement that is only meaningful when the model, quantization level, prompt length, and memory configuration are identical across test subjects. Without those controls, you are not comparing hardware — you are comparing workloads.</p>
+  </div>
+</div>
+
+
+<!-- REQUIRED READING -->
+<div class="wrap section">
+  <div class="section-header">
+    <span class="section-num">01</span>
+    <h2>Required reading</h2>
+  </div>
+
+  <p style="margin-bottom:20px">Complete this section before running the experiment. These are not suggestions. Understanding the underlying concepts is what separates a practitioner running an experiment from someone generating numbers they cannot interpret.</p>
+
+  <div class="reading-item">
+    <span class="reading-num">R1</span>
+    <div>
+      <div class="reading-title">What a Large Language Model actually is</div>
+      <p class="reading-why">An LLM is a neural network with billions of numerical parameters — weights — stored as floating-point numbers. Inference is the process of loading those weights into memory and performing matrix multiplications against them. The fundamental constraint is whether those weights fit in fast memory. Everything else follows from this.</p>
+    </div>
+  </div>
+
+  <div class="reading-item">
+    <span class="reading-num">R2</span>
+    <div>
+      <div class="reading-title">Quantization: what it is and why it matters</div>
+      <p class="reading-why">Model weights are originally stored as 16-bit or 32-bit floating point numbers (FP16, FP32). Quantization reduces this precision to shrink the file and memory footprint. A 7B parameter model at FP16 requires ~14GB. The same model at Q4_K_M (4-bit quantization) requires ~4GB. Reduced precision costs some quality; the tradeoff is generally worth it below Q4. This experiment uses Q4_K_M and Q8_0 as the primary test quantizations.</p>
+      <div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:4px">
+        <span class="tag">FP16 = full precision</span>
+        <span class="tag">Q8_0 = 8-bit, high quality</span>
+        <span class="tag amber">Q4_K_M = 4-bit, practical sweet spot</span>
+        <span class="tag">Q2_K = 2-bit, degraded quality</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="reading-item">
+    <span class="reading-num">R3</span>
+    <div>
+      <div class="reading-title">The critical difference: VRAM vs unified memory</div>
+      <p class="reading-why">An NVIDIA GPU has dedicated VRAM — fast memory soldered to the graphics card. The RTX 3060 has 12GB. If a model exceeds 12GB, it cannot be held in VRAM and must be partially offloaded to system RAM over the PCIe bus, which is catastrophically slower. This is called the <strong>VRAM cliff</strong> — performance does not degrade gradually, it collapses. Apple Silicon's unified memory is a single pool shared by CPU and GPU. On the Mac Mini M4 Pro with 64GB, the full 60+ GB is available for model weights without a PCIe penalty. There is no cliff — only a ceiling much higher than any discrete GPU currently available at this price point.</p>
+    </div>
+  </div>
+
+  <div class="reading-item">
+    <span class="reading-num">R4</span>
+    <div>
+      <div class="reading-title">The two speed metrics: TTFT and T/s</div>
+      <p class="reading-why"><strong>Time to First Token (TTFT)</strong> is the delay from prompt submission to the appearance of the first output token. It is dominated by model load time (if not already in memory) and prefill computation. A long TTFT is not necessarily a bad sign — it can indicate a very large model being fully loaded. <strong>Tokens per second (T/s)</strong> is the sustained generation rate after the first token. This is the number most people cite. Both matter; neither is sufficient alone.</p>
+    </div>
+  </div>
+
+  <div class="reading-item">
+    <span class="reading-num">R5</span>
+    <div>
+      <div class="reading-title">Model families and parameter scales: Qwen2.5 as a case study</div>
+      <p class="reading-why">The Qwen2.5 family from Alibaba spans: 0.5B, 1.5B, 3B, 7B, 14B, 32B, 72B. Saying "I'm running Qwen 2.5" without specifying which size is like saying "I'm driving a Ford" without specifying a Fiesta or an F-350. The models have completely different memory requirements, capability profiles, and performance characteristics. This experiment uses 7B, 14B, and 32B as its primary subjects because they span the VRAM cliff of the 3060.</p>
+    </div>
+  </div>
+
+  <div class="reading-item">
+    <span class="reading-num">R6</span>
+    <div>
+      <div class="reading-title">MLX vs llama.cpp: Apple Silicon's two inference paths</div>
+      <p class="reading-why">On Apple Silicon, two primary inference backends exist. <strong>llama.cpp with Metal</strong> is cross-platform software that includes Metal GPU acceleration for Apple hardware. It works well. <strong>MLX</strong> is Apple's own machine learning framework, purpose-built for Apple Silicon's unified memory architecture. MLX often outperforms llama.cpp on Apple Silicon, particularly at larger model sizes, because it was designed for the hardware rather than adapted to it. Ollama uses llama.cpp under the hood. For best Apple Silicon numbers, MLX benchmarks should be run separately.</p>
+    </div>
+  </div>
+</div>
+
+
+<!-- WHAT WE'RE MEASURING -->
+<div class="wrap section">
+  <div class="section-header">
+    <span class="section-num">02</span>
+    <h2>What we are measuring and why</h2>
+  </div>
+
+  <p style="margin-bottom:20px">Each metric in this experiment exists for a specific reason. Understanding why a metric is collected is as important as collecting it correctly.</p>
+
+  <table class="measure-table">
+    <thead>
+      <tr>
+        <th>Metric</th>
+        <th>Unit</th>
+        <th>Why we measure it</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="metric">Time to First Token (TTFT)</td>
+        <td>seconds</td>
+        <td class="why">Reveals model load behavior and prefill cost. A TTFT above ~5s on a warm model (already in memory) suggests memory bandwidth limitations. A long TTFT on first run is expected and normal — it is model loading, not inference failure.</td>
+      </tr>
+      <tr>
+        <td class="metric">Sustained tokens/sec</td>
+        <td>tok/s</td>
+        <td class="why">The primary generation rate. Measured after the first token to exclude prefill. Run at least 3 generations and average them — the first run on a cold model will always be slower due to cache warming.</td>
+      </tr>
+      <tr>
+        <td class="metric">Memory consumed</td>
+        <td>GB</td>
+        <td class="why">Confirms the model is fully resident in fast memory. If memory consumption approaches VRAM capacity on the GPU machine, all subsequent numbers are unreliable — the system is swapping. This is the variable that most published comparisons fail to report.</td>
+      </tr>
+      <tr>
+        <td class="metric">GPU/Neural Engine utilization</td>
+        <td>%</td>
+        <td class="why">Confirms the inference is using the accelerator, not falling back to CPU. A CPU-bound inference run on either platform will appear much slower than hardware-accelerated inference and constitutes a configuration error, not a hardware result.</td>
+      </tr>
+      <tr>
+        <td class="metric">Power draw during inference</td>
+        <td>watts</td>
+        <td class="why">Optional but illuminating. Tokens-per-watt is a real-world metric that matters for always-on edge AI deployments. Apple Silicon's efficiency advantage often appears here even when raw tok/s is comparable.</td>
+      </tr>
+      <tr>
+        <td class="metric">Output quality (perplexity proxy)</td>
+        <td>qualitative</td>
+        <td class="why">Run the same prompt on all configurations and record whether outputs are coherent and on-task. Speed is irrelevant if the model is too quantized to produce useful output. Q4_K_M is generally the lowest acceptable quantization for general use.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="callout teal">
+    <div class="callout-title">The controlled variable rule</div>
+    <p>In every cross-machine comparison, exactly one variable may differ: the hardware. Model name, model size, quantization level, prompt text, prompt length, context length, and temperature must be identical across all test subjects. If any of these differ, you are not measuring hardware — you are measuring the interaction of hardware with a different workload.</p>
+  </div>
+</div>
+
+
+<!-- EQUIPMENT -->
+<div class="wrap section">
+  <div class="section-header">
+    <span class="section-num">03</span>
+    <h2>Equipment and materials</h2>
+  </div>
+
+  <div class="concept-grid">
+    <div class="concept-card">
+      <h4>Machine A · Apple Silicon</h4>
+      <p>Mac Mini M4 Pro (or any Apple Silicon Mac). 16GB minimum. 64GB recommended for 32B+ models. macOS Sequoia or later. Ollama + MLX installed.</p>
+    </div>
+    <div class="concept-card">
+      <h4>Machine B · Discrete GPU</h4>
+      <p>Any NVIDIA GPU machine running Linux. CUDA 12.x. Note VRAM capacity carefully — it determines the model ceiling. Ollama installed. nvidia-smi available.</p>
+    </div>
+    <div class="concept-card">
+      <h4>Software: Ollama</h4>
+      <p>The common interface across both machines. Provides identical API surface and model management. Ensures like-for-like comparison of the same model files. Install at <code>ollama.com</code>.</p>
+    </div>
+    <div class="concept-card">
+      <h4>Software: MLX (Mac only)</h4>
+      <p>Apple's native inference framework. Run separately from Ollama to capture Apple Silicon's full capability. Install via <code>pip install mlx-lm</code>. Compare against Ollama Metal results.</p>
+    </div>
+    <div class="concept-card">
+      <h4>Models to download</h4>
+      <p>
+        <code>qwen2.5:7b-instruct-q4_K_M</code><br>
+        <code>qwen2.5:14b-instruct-q4_K_M</code><br>
+        <code>qwen2.5:32b-instruct-q4_K_M</code><br>
+        <code>qwen2.5:7b-instruct-q8_0</code>
+      </p>
+    </div>
+    <div class="concept-card">
+      <h4>Monitoring tools</h4>
+      <p><strong>Mac:</strong> Activity Monitor, <code>sudo powermetrics</code>, iStat Menus.<br>
+      <strong>Linux/NVIDIA:</strong> <code>nvidia-smi dmon</code>, <code>nvtop</code>, <code>htop</code>.</p>
+    </div>
+  </div>
+
+  <div class="callout ink">
+    <div class="callout-title">Before you begin</div>
+    <p>Close all non-essential applications on both machines. Reboot both machines before the first benchmark run of the day. Wait 2 minutes after boot before running inference. Run each benchmark at least 3 times and record all values — not just the best.</p>
+  </div>
+</div>
+
+
+<!-- PROCEDURE -->
+<div class="wrap section">
+  <div class="section-header">
+    <span class="section-num">04</span>
+    <h2>Procedure</h2>
+  </div>
+
+  <div class="step">
+    <div class="step-num">01</div>
+    <div class="step-content">
+      <h3>Install and verify Ollama on both machines</h3>
+      <p>Confirm Ollama is running and GPU acceleration is active before pulling any models.</p>
+      <pre><span class="comment"># Both machines — confirm Ollama is running</span>
+ollama --version
+
+<span class="comment"># Check that GPU acceleration is active</span>
+ollama info
+
+<span class="comment"># On Linux/NVIDIA — confirm CUDA is visible</span>
+nvidia-smi
+<span class="success"># Expect: GPU 0 · RTX 3060 · 12288MiB · Driver XX.X</span>
+
+<span class="comment"># On Mac — confirm Metal backend</span>
+<span class="comment"># Activity Monitor → GPU tab should show utilization during inference</span></pre>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-num">02</div>
+    <div class="step-content">
+      <h3>Pull the benchmark models</h3>
+      <p>Pull models on both machines. Record the exact model tag — this is your evidence that the test is controlled. On the Linux machine, only pull models that fit within your VRAM. Attempting to run a model that exceeds VRAM will either fail or produce invalid results due to CPU offloading.</p>
+      <pre><span class="comment"># Pull all test models (do this on both machines)</span>
+ollama pull qwen2.5:7b-instruct-q4_K_M
+ollama pull qwen2.5:14b-instruct-q4_K_M
+ollama pull qwen2.5:32b-instruct-q4_K_M
+ollama pull qwen2.5:7b-instruct-q8_0
+
+<span class="comment"># ⚠ RTX 3060 12GB VRAM budget check:</span>
+<span class="comment"># 7B  Q4_K_M ≈ 4.1GB  ✓ fits comfortably</span>
+<span class="comment"># 14B Q4_K_M ≈ 8.4GB  ✓ fits with headroom</span>
+<span class="comment"># 32B Q4_K_M ≈ 19.8GB ✗ EXCEEDS VRAM — skip on 3060</span>
+<span class="comment"># 7B  Q8_0   ≈ 7.7GB  ✓ fits</span>
+
+<span class="comment"># Verify model list</span>
+ollama list</pre>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-num">03</div>
+    <div class="step-content">
+      <h3>Set the standard test prompt</h3>
+      <p>Use this exact prompt for every run on every machine. Do not modify it. The prompt is designed to produce a medium-length response (~200 tokens) which gives a stable sustained tok/s reading. Record the prompt in your lab notes verbatim.</p>
+      <pre><span class="comment"># Standard test prompt — use exactly as written</span>
+<span class="flag">PROMPT="Explain the concept of entropy in thermodynamics. Cover what it means physically, why it always increases in a closed system, and give one concrete everyday example. Be thorough but concise."</span>
+
+<span class="comment"># Approximate expected output: 180-220 tokens</span>
+<span class="comment"># This length gives a stable sustained generation rate reading</span></pre>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-num">04</div>
+    <div class="step-content">
+      <h3>Run the benchmark sequence</h3>
+      <p>For each model/quant combination: run the prompt once to warm the model (cold run), then run it three more times and record those values. The Ollama API returns timing data directly. Use the following script to capture structured output.</p>
+      <pre><span class="comment"># Benchmark runner — run on BOTH machines</span>
+<span class="comment"># Substitute MODEL_TAG for each test configuration</span>
+
+MODEL_TAG="qwen2.5:7b-instruct-q4_K_M"
+
+<span class="comment"># Warm run (discard results)</span>
+echo <span class="flag">"Warming model: $MODEL_TAG"</span>
+ollama run $MODEL_TAG <span class="flag">"hello"</span> --verbose 2>&1 | tail -5
+
+<span class="comment"># Benchmark runs (record these)</span>
+for RUN in 1 2 3; do
+  echo <span class="flag">"=== Run $RUN ==="</span>
+  ollama run $MODEL_TAG <span class="flag">"$PROMPT"</span> --verbose 2>&1 | grep -E \
+    <span class="flag">"eval rate|load duration|total duration|prompt eval rate"</span>
+done
+
+<span class="comment"># Key output lines to capture:</span>
+<span class="output"># load duration:   X.XXs      ← model load (TTFT component)</span>
+<span class="output"># prompt eval rate: X.XX tokens/s ← prefill speed</span>
+<span class="output"># eval rate:       X.XX tokens/s  ← THIS IS YOUR T/S NUMBER</span>
+<span class="output"># total duration:  X.XXs</span></pre>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-num">05</div>
+    <div class="step-content">
+      <h3>Monitor and record memory usage during inference</h3>
+      <p>This step is non-optional. Memory data is the evidence that determines whether your tok/s numbers are valid. If VRAM is at or near capacity on the GPU machine, the run is invalid — the system is offloading to system RAM and tok/s will be artificially depressed.</p>
+      <pre><span class="comment"># On Linux/NVIDIA — run in a second terminal during inference</span>
+watch -n 0.5 nvidia-smi --query-gpu=memory.used,memory.free,utilization.gpu \
+  --format=csv,noheader,nounits
+<span class="output"># Record: memory.used at peak during inference</span>
+<span class="output"># If memory.used approaches 12000 on RTX 3060 → INVALID RUN</span>
+
+<span class="comment"># On Mac — run in a second terminal during inference</span>
+sudo powermetrics --samplers gpu_power -i 1000 -n 20
+<span class="comment"># Also: Activity Monitor → Memory tab → Memory Pressure</span>
+<span class="comment"># Green = healthy. Any yellow/red = memory pressure, run is suspect</span></pre>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-num">06</div>
+    <div class="step-content">
+      <h3>Run MLX benchmarks on Apple Silicon (bonus round)</h3>
+      <p>This step is Mac-only and captures Apple Silicon's native performance ceiling, which Ollama/llama.cpp may not fully realize. Compare these results against your Ollama results to understand the headroom.</p>
+      <pre><span class="comment"># Install MLX inference</span>
+pip install mlx-lm
+
+<span class="comment"># Download a Qwen2.5 MLX model (4-bit quantized)</span>
+<span class="comment"># Find at: huggingface.co — search "mlx-community/Qwen2.5-*"</span>
+
+<span class="comment"># Run benchmark via MLX</span>
+python -m mlx_lm.generate \
+  --model mlx-community/Qwen2.5-7B-Instruct-4bit \
+  --prompt <span class="flag">"$PROMPT"</span> \
+  --max-tokens 300 \
+  --verbose
+<span class="output"># Output includes: prompt processing speed + generation speed</span>
+<span class="output"># These numbers represent Apple Silicon's real ceiling</span></pre>
+    </div>
+  </div>
+</div>
+
+
+<!-- DATA RECORDING SHEET -->
+<div class="wrap section">
+  <div class="section-header">
+    <span class="section-num">05</span>
+    <h2>Data recording sheet</h2>
+  </div>
+
+  <p style="margin-bottom:16px">Photocopy or transcribe this sheet. Fill in one row per machine-per-model run. Do not average before recording individual runs.</p>
+
+  <!-- Mac Mini Sheet -->
+  <div class="record-sheet">
+    <div class="record-sheet-header">
+      <span>Machine A: Mac Mini M4 Pro · 64GB Unified Memory</span>
+      <span>Ollama + Metal backend</span>
+    </div>
+    <table class="record-table">
+      <thead>
+        <tr>
+          <th>Model</th>
+          <th>Quant</th>
+          <th>Mem used (GB)</th>
+          <th>TTFT (s)</th>
+          <th>Run 1 tok/s</th>
+          <th>Run 2 tok/s</th>
+          <th>Run 3 tok/s</th>
+          <th>Avg tok/s</th>
+          <th>GPU util %</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="model-col">Qwen2.5-7B</td>
+          <td class="quant-col">Q4_K_M</td>
+          <td class="blank">__</td><td class="blank">__</td>
+          <td class="blank">__</td><td class="blank">__</td>
+          <td class="blank">__</td><td class="blank">__</td>
+          <td class="blank">__</td>
+        </tr>
+        <tr>
+          <td class="model-col">Qwen2.5-7B</td>
+          <td class="quant-col">Q8_0</td>
+          <td class="blank">__</td><td class="blank">__</td>
+          <td class="blank">__</td><td class="blank">__</td>
+          <td class="blank">__</td><td class="blank">__</td>
+          <td class="blank">__</td>
+        </tr>
+        <tr>
+          <td class="model-col">Qwen2.5-14B</td>
+          <td class="quant-col">Q4_K_M</td>
+          <td class="blank">__</td><td class="blank">__</td>
+          <td class="blank">__</td><td class="blank">__</td>
+          <td class="blank">__</td><td class="blank">__</td>
+          <td class="blank">__</td>
+        </tr>
+        <tr>
+          <td class="model-col">Qwen2.5-32B</td>
+          <td class="quant-col">Q4_K_M</td>
+          <td class="blank">__</td><td class="blank">__</td>
+          <td class="blank">__</td><td class="blank">__</td>
+          <td class="blank">__</td><td class="blank">__</td>
+          <td class="blank">__</td>
+        </tr>
+        <tr>
+          <td class="model-col">Qwen2.5-7B</td>
+          <td class="quant-col">Q4_K_M <em style="color:var(--teal);font-size:11px">MLX</em></td>
+          <td class="blank">__</td><td class="blank">__</td>
+          <td class="blank">__</td><td class="blank">__</td>
+          <td class="blank">__</td><td class="blank">__</td>
+          <td class="blank">__</td>
+        </tr>
+        <tr>
+          <td class="model-col">Qwen2.5-14B</td>
+          <td class="quant-col">Q4_K_M <em style="color:var(--teal);font-size:11px">MLX</em></td>
+          <td class="blank">__</td><td class="blank">__</td>
+          <td class="blank">__</td><td class="blank">__</td>
+          <td class="blank">__</td><td class="blank">__</td>
+          <td class="blank">__</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- GPU Sheet -->
+  <div class="record-sheet" style="margin-top:16px">
+    <div class="record-sheet-header">
+      <span>Machine B: Linux · RTX 3060 12GB VRAM</span>
+      <span>Ollama + CUDA backend</span>
+    </div>
+    <table class="record-table">
+      <thead>
+        <tr>
+          <th>Model</th>
+          <th>Quant</th>
+          <th>VRAM used (GB)</th>
+          <th>TTFT (s)</th>
+          <th>Run 1 tok/s</th>
+          <th>Run 2 tok/s</th>
+          <th>Run 3 tok/s</th>
+          <th>Avg tok/s</th>
+          <th>GPU util %</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="model-col">Qwen2.5-7B</td>
+          <td class="quant-col">Q4_K_M</td>
+          <td class="blank">__</td><td class="blank">__</td>
+          <td class="blank">__</td><td class="blank">__</td>
+          <td class="blank">__</td><td class="blank">__</td>
+          <td class="blank">__</td>
+        </tr>
+        <tr>
+          <td class="model-col">Qwen2.5-7B</td>
+          <td class="quant-col">Q8_0</td>
+          <td class="blank">__</td><td class="blank">__</td>
+          <td class="blank">__</td><td class="blank">__</td>
+          <td class="blank">__</td><td class="blank">__</td>
+          <td class="blank">__</td>
+        </tr>
+        <tr>
+          <td class="model-col">Qwen2.5-14B</td>
+          <td class="quant-col">Q4_K_M</td>
+          <td class="blank">__</td><td class="blank">__</td>
+          <td class="blank">__</td><td class="blank">__</td>
+          <td class="blank">__</td><td class="blank">__</td>
+          <td class="blank">__</td>
+        </tr>
+        <tr>
+          <td class="model-col" style="color:var(--ink4)">Qwen2.5-32B</td>
+          <td class="quant-col" style="color:var(--red)">Q4_K_M</td>
+          <td colspan="7" style="color:var(--red);font-size:12px;font-family:var(--mono)">⚠ SKIP — EXCEEDS 12GB VRAM · LEAVE BLANK · THIS IS THE POINT</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout red" style="margin-top:16px">
+    <div class="callout-title">The blank row is not missing data — it is the finding</div>
+    <p>The Qwen2.5-32B row for Machine B is intentionally left incomplete. A machine with 12GB of VRAM cannot run a 19.8GB model. This is not a configuration problem to be solved — it is a capability boundary. The Mac Mini row for the same model will have real numbers. That difference is the story this experiment is measuring.</p>
+  </div>
+</div>
+
+
+<!-- INTERPRETING RESULTS -->
+<div class="wrap section">
+  <div class="section-header">
+    <span class="section-num">06</span>
+    <h2>Interpreting your results</h2>
+  </div>
+
+  <p style="margin-bottom:24px">When you have data in all cells, read it as follows. Each rubric item covers a specific pattern you will likely see in your results.</p>
+
+  <div class="rubric-row rubric-header">
+    <div class="rubric-num">#</div>
+    <div class="rubric-cell">What you see in the data</div>
+    <div class="rubric-cell">What it means</div>
+  </div>
+
+  <div class="rubric-row">
+    <div class="rubric-num">R1</div>
+    <div class="rubric-cell">
+      <strong>Machine B faster on 7B and 14B</strong>
+      The RTX 3060 scores 50–70 tok/s while the Mac Mini scores 30–45 tok/s on the same model at the same quant.
+    </div>
+    <div class="rubric-cell">
+      Expected and correct. A high-bandwidth discrete GPU at small model sizes has raw memory bandwidth that beats Apple Silicon. This is the NVIDIA architecture's strength: fast parallel throughput on workloads that fit in VRAM. This is the number that gets cited in "GPU wins" videos.
+    </div>
+  </div>
+
+  <div class="rubric-row">
+    <div class="rubric-num">R2</div>
+    <div class="rubric-cell">
+      <strong>Machine B blank at 32B; Machine A has a real number</strong>
+      Machine A shows ~18–28 tok/s at 32B Q4_K_M. Machine B has no entry.
+    </div>
+    <div class="rubric-cell">
+      This is the capability story. The Mac Mini is slower per token on smaller models but can run a model the 3060 cannot touch. For use cases requiring instruction-following quality or reasoning that only large models provide, the Mac Mini wins by default — not on speed, on capability.
+    </div>
+  </div>
+
+  <div class="rubric-row">
+    <div class="rubric-num">R3</div>
+    <div class="rubric-cell">
+      <strong>MLX numbers exceed Ollama numbers on Mac</strong>
+      Qwen2.5-7B via MLX scores noticeably higher tok/s than via Ollama.
+    </div>
+    <div class="rubric-cell">
+      MLX is better-optimized for Apple Silicon's architecture than llama.cpp with Metal. The Ollama numbers represent a reasonable but not maximum estimate of Apple Silicon capability. Publish both. When someone cites Ollama numbers to claim "Mac lost," the MLX numbers are the rebuttal.
+    </div>
+  </div>
+
+  <div class="rubric-row">
+    <div class="rubric-num">R4</div>
+    <div class="rubric-cell">
+      <strong>Q8_0 is noticeably slower than Q4_K_M</strong>
+      On both machines, Q8_0 runs at 60–70% of the tok/s of Q4_K_M for the same model size.
+    </div>
+    <div class="rubric-cell">
+      Correct and expected. Higher precision means more data to load per weight. Q8_0 uses roughly twice the memory of Q4_K_M, which approximately halves throughput. The quality improvement is real but modest for most tasks. Q4_K_M is the practical default for a reason.
+    </div>
+  </div>
+
+  <div class="rubric-row">
+    <div class="rubric-num">R5</div>
+    <div class="rubric-cell">
+      <strong>Mac TTFT is longer at large models</strong>
+      Qwen2.5-32B on Mac Mini shows 10–15 second TTFT. The 7B model shows 1–3s.
+    </div>
+    <div class="rubric-cell">
+      A longer TTFT at larger model sizes is a sign that more work is being done, not that the hardware is failing. A 32B model has roughly 4× the weight data of a 7B. It takes longer to prefill. This is normal and expected. Report it accurately — it is a user experience consideration, not a performance defect.
+    </div>
+  </div>
+
+  <div class="rubric-row">
+    <div class="rubric-num">R6</div>
+    <div class="rubric-cell">
+      <strong>Tokens/sec varies between runs</strong>
+      Your three runs for the same model show values within 5–10% of each other rather than an identical number.
+    </div>
+    <div class="rubric-cell">
+      Normal thermal and scheduling variation. Take the arithmetic mean of three runs and report that. If variance exceeds 20% between runs on a warm model, investigate: background processes, thermal throttling (check CPU/GPU temperatures), or memory pressure are the likely causes. Do not publish a single run.
+    </div>
+  </div>
+
+  <div style="margin-bottom:-1px;border-bottom:2px solid var(--ink)"></div>
+</div>
+
+
+<!-- THE REAL FINDING -->
+<div class="wrap section">
+  <div class="section-header">
+    <span class="section-num">07</span>
+    <h2>The finding this experiment produces</h2>
+  </div>
+
+  <p>When your data sheet is complete, the finding is not "Mac wins" or "GPU wins." That is the wrong frame — and the frame that produces bad benchmark content. The correct finding is a capability-vs-speed profile for each platform.</p>
+
+  <div class="verdict">
+    <div class="verdict-label">Expected finding summary</div>
+    <p><strong style="color:var(--ink)">At model sizes that fit in VRAM, discrete GPUs are faster.</strong> The RTX 3060 will outperform the Mac Mini on 7B and likely 14B models in raw tok/s. This is the architecture working as designed — high-bandwidth VRAM + CUDA pipeline is purpose-built for this.</p>
+    <p style="margin-top:10px"><strong style="color:var(--ink)">At model sizes that exceed VRAM, only one machine can run the task.</strong> The Mac Mini's 64GB unified memory ceiling is approximately 5× the 3060's VRAM. Qwen2.5-32B runs on one machine and not the other. Qwen2.5-72B (with the M5 Ultra) will extend this further.</p>
+    <p style="margin-top:10px"><strong style="color:var(--ink)">The correct question is not which is faster, but which fits your use case.</strong> If you need maximum throughput on 7B models and can live with the VRAM ceiling: discrete GPU. If you need to run larger models locally, want sustained inference without VRAM cliff risk, or are building edge AI infrastructure: Apple Silicon.</p>
+  </div>
+
+  <blockquote>The video that prompted this experiment reported a number without context. This experiment produces context. That is the difference between a benchmark and a data point, and between a practitioner and a spectator.
+  </blockquote>
+</div>
+
+
+<!-- EXTENSIONS -->
+<div class="wrap section" style="border-bottom:none">
+  <div class="section-header">
+    <span class="section-num">08</span>
+    <h2>Further experiments</h2>
+  </div>
+
+  <p style="margin-bottom:16px">Once your baseline data is collected, these extensions add depth to the story.</p>
+
+  <div class="concept-grid">
+    <div class="concept-card">
+      <h4>Ext A · Tokens-per-watt</h4>
+      <p>Add power consumption measurement to your runs. Use a smart plug with power monitoring on both machines. Calculate tok/s ÷ watts. Apple Silicon's efficiency advantage typically becomes decisive here, especially for always-on deployments.</p>
+    </div>
+    <div class="concept-card">
+      <h4>Ext B · Sustained load over 30 minutes</h4>
+      <p>Run continuous inference for 30 minutes. Record tok/s every 5 minutes. Discrete GPU systems under sustained load may exhibit thermal throttling. Apple Silicon systems are designed for sustained performance.</p>
+    </div>
+    <div class="concept-card">
+      <h4>Ext C · MLX vs llama.cpp full matrix</h4>
+      <p>Repeat the entire experiment on the Mac using MLX instead of Ollama. The gap between Ollama and MLX results across model sizes reveals how much of Apple Silicon's capability is currently left on the table by cross-platform inference tools.</p>
+    </div>
+    <div class="concept-card">
+      <h4>Ext D · Concurrent inference</h4>
+      <p>Run two simultaneous inference requests on each machine. Record combined throughput and per-request latency. Unified memory architecture handles concurrency differently than VRAM — this test may reveal an Apple Silicon advantage not visible in single-request benchmarks.</p>
+    </div>
+  </div>
+
+  <div class="callout teal" style="margin-top:28px">
+    <div class="callout-title">Publishing your results</div>
+    <p>When you publish this data on the AI Lab, include: hardware specs in full, exact model tag (name + size + quantization), Ollama version, operating system version, ambient temperature, and whether runs were warm or cold. Any published benchmark missing any of these variables is not reproducible and should not be cited as evidence. Hold your own work to this standard.</p>
+  </div>
+
+  <div class="footnote-bar">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <span>macsweeney.tech · AI Lab · Lab 001 v1.0</span>
+      <span>stephen@agentincommand.ai · March 2026</span>
+    </div>
+    <div style="margin-top:8px;color:var(--rule)">
+      Run this experiment. Publish the data. Correct the record.
+    </div>
+  </div>
+</div>
+
+
+<footer>
+  <div class="footer-inner">
+    <div>
+      <span style="font-family:var(--mono);font-size:12px;color:var(--ink)">macsweeney.tech</span>
+      <span style="font-family:var(--mono);font-size:10px;color:var(--ink4);display:block;margin-top:2px">AI Lab series · macsweeney@mac.com</span>
+    </div>
+    <div style="font-family:var(--mono);font-size:10px;color:var(--ink4);text-align:right">
+      The terminal is where you see the machine clearly.<br>
+      <span style="color:var(--amber)">agentincommand.ai</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

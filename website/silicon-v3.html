@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Silicon — macsweeney.tech</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,500;1,8..60,300;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper:   #FAF8F4;
+  --paper2:  #F2EFE8;
+  --paper3:  #ECEAE3;
+  --ink:     #1A1714;
+  --ink2:    #3D3830;
+  --ink3:    #6B6358;
+  --ink4:    #9C9488;
+  --rule:    #DDD8CE;
+  --rule2:   #E8E4DC;
+  --amber:   #C4861A;
+  --a-bg:    rgba(196,134,26,0.07);
+  --a-lt:    rgba(196,134,26,0.18);
+  --teal:    #1A7A62;
+  --t-bg:    rgba(26,122,98,0.06);
+  --t-lt:    rgba(26,122,98,0.15);
+  --serif:   'DM Serif Display', Georgia, serif;
+  --body:    'Source Serif 4', Georgia, serif;
+  --mono:    'DM Mono', 'Courier New', monospace;
+  --max:     1180px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+h1{font-family:var(--serif);font-weight:400;line-height:1.05;letter-spacing:-.01em}
+h2{font-family:var(--serif);font-weight:400;line-height:1.15}
+h3{font-family:var(--serif);font-size:21px;font-weight:400;line-height:1.3}
+p{color:var(--ink2);line-height:1.75}
+em{font-style:italic}
+blockquote{border-left:2px solid var(--amber);padding-left:18px;font-style:italic;color:var(--ink3);font-size:16px;line-height:1.65}
+
+.lbl{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink4)}
+.lbl.a{color:var(--amber)} .lbl.t{color:var(--teal)}
+.kick{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--amber);display:block;margin-bottom:10px}
+
+.wrap{max-width:var(--max);margin:0 auto;padding:0 40px}
+.sec{padding:56px 0}
+.rule{height:1px;background:var(--rule)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:44px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+
+/* NAV */
+nav{border-bottom:1px solid var(--rule);background:var(--paper);position:sticky;top:0;z-index:100}
+.ni{max-width:var(--max);margin:0 auto;padding:0 40px;display:flex;align-items:center;justify-content:space-between;height:56px}
+.nl{font-family:var(--mono);font-size:13px;letter-spacing:.04em;color:var(--ink)}
+.nl span{color:var(--amber)}
+.nv{display:flex;gap:26px;list-style:none}
+.nv a{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink4);transition:color .15s}
+.nv a:hover{color:var(--ink)}
+.nv a.on{color:var(--ink);border-bottom:1px solid var(--ink);padding-bottom:1px}
+.nb{font-family:var(--mono);font-size:9px;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--amber);color:var(--amber);padding:4px 12px;border-radius:2px;transition:background .15s}
+.nb:hover{background:var(--a-bg)}
+
+/* BTN */
+.btn{display:inline-flex;align-items:center;gap:5px;font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:all .15s;border:none;background:none}
+.bi{padding:9px 18px;background:var(--ink);color:var(--paper)}.bi:hover{background:var(--ink2)}
+.bo{padding:8px 16px;border:1px solid var(--rule);color:var(--ink3)}.bo:hover{border-color:var(--ink3);color:var(--ink)}
+.ba{padding:8px 16px;border:1px solid var(--amber);color:var(--amber)}.ba:hover{background:var(--a-bg)}
+
+/* RING */
+.ring{width:42px;height:42px;border-radius:50%;border:2px solid var(--amber);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.ring-i{width:26px;height:26px;border-radius:50%;border:1px solid rgba(196,134,26,.28)}
+
+/* ── EVOLUTION ── */
+.evo{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--rule)}
+.ec{padding:26px 22px;border-right:1px solid var(--rule);position:relative}
+.ec:last-child{border-right:none}
+.ec.hi{background:var(--paper2)}
+.en{font-family:var(--mono);font-size:10px;color:var(--ink4);margin-bottom:8px;letter-spacing:.07em}
+.ea{position:absolute;right:-12px;top:50%;transform:translateY(-50%);width:24px;height:24px;background:var(--paper);border:1px solid var(--rule);border-radius:50%;z-index:2;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:10px;color:var(--ink4)}
+.etags{display:flex;flex-wrap:wrap;gap:5px;margin-top:12px}
+.et{font-family:var(--mono);font-size:9px;letter-spacing:.05em;text-transform:uppercase;padding:3px 7px;border:1px solid var(--rule);color:var(--ink4)}
+.et.a{border-color:var(--a-lt);color:var(--amber)}
+.et.t{border-color:var(--t-lt);color:var(--teal)}
+
+/* ── PIPELINE ── */
+.pipe{overflow-x:auto;margin-top:28px}
+.pipe-inner{display:flex;align-items:stretch;min-width:860px;border:1px solid var(--rule)}
+.ps{flex:1;padding:13px 12px;border-right:1px solid var(--rule);background:var(--paper);transition:background .15s;min-width:0}
+.ps:last-child{border-right:none}
+.ps:hover{background:var(--paper2)}
+.ps.gov{background:var(--a-bg)}.ps.gov:hover{background:var(--a-lt)}
+.pp{font-family:var(--mono);font-size:8px;letter-spacing:.09em;text-transform:uppercase;color:var(--ink4);margin-bottom:4px}
+.pn{font-family:var(--mono);font-size:11px;color:var(--ink);margin-bottom:3px}
+.pt{font-family:var(--mono);font-size:9px;color:var(--amber)}
+.pt.t{color:var(--teal)}
+.pc{display:flex;align-items:center;padding:0 3px;background:var(--paper);border-right:1px solid var(--rule);color:var(--ink4);font-family:var(--mono);font-size:10px;flex-shrink:0}
+
+/* ── THREE-TIER DIAGRAM ── */
+.tiers{display:flex;flex-direction:column;gap:0;border:1px solid var(--rule);margin-top:28px}
+.tier{border-bottom:1px solid var(--rule)}
+.tier:last-child{border-bottom:none}
+.tier-hdr{display:flex;align-items:center;justify-content:space-between;padding:10px 20px;background:var(--paper3);border-bottom:1px solid var(--rule)}
+.tier-title{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3)}
+.tier-badge{font-family:var(--mono);font-size:9px;letter-spacing:.07em;text-transform:uppercase;padding:3px 8px;border-radius:2px}
+.tb-gray{background:var(--paper2);color:var(--ink4);border:1px solid var(--rule)}
+.tb-amber{background:var(--a-bg);color:var(--amber);border:1px solid var(--a-lt)}
+.tb-teal{background:var(--t-bg);color:var(--teal);border:1px solid var(--t-lt)}
+.tb-prop{background:var(--paper2);color:var(--ink4);border:1px dashed var(--rule)}
+.tier-body{padding:16px 20px}
+.nodes-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--rule);margin-bottom:1px}
+.node-cell{background:var(--paper);padding:12px 14px;cursor:pointer;transition:background .15s;border:2px solid transparent}
+.node-cell:hover{background:var(--paper2)}
+.node-cell.sel{background:var(--paper2);border-color:var(--amber)}
+.node-cell.sel-t{background:var(--t-bg);border-color:var(--teal)}
+.node-cell.proposed{opacity:.55;border-style:dashed;border-color:var(--rule)}
+.nd{display:flex;align-items:center;gap:7px;margin-bottom:4px}
+.ndot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.ndot.g{background:#4CAF50}.ndot.a{background:var(--amber)}.ndot.t{background:var(--teal)}.ndot.x{background:var(--rule);border:1px dashed var(--ink4)}
+.nname{font-family:var(--mono);font-size:11px;color:var(--ink2)}
+.nrole{font-family:var(--mono);font-size:9px;color:var(--ink4);padding-left:14px}
+.nsvcs{display:flex;flex-wrap:wrap;gap:4px;padding-left:14px;margin-top:5px}
+.nsvc{font-family:var(--mono);font-size:8px;letter-spacing:.04em;text-transform:uppercase;color:var(--amber);padding:1px 5px;background:var(--a-bg);border-radius:2px}
+.nsvc.t{color:var(--teal);background:var(--t-bg)}
+.nsvc.x{color:var(--ink4);background:var(--paper2)}
+
+/* detail panel */
+.detail-panel{display:none;border-top:1px solid var(--rule);background:var(--paper);padding:20px 24px}
+.detail-panel.open{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.dp-spec{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.dsl{font-family:var(--mono);font-size:9px;text-transform:uppercase;letter-spacing:.07em;color:var(--ink4);margin-bottom:2px}
+.dsv{font-family:var(--mono);font-size:12px;color:var(--ink2)}
+.dp-svcs-lbl{font-family:var(--mono);font-size:9px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink4);margin-bottom:8px}
+.dp-tags{display:flex;flex-wrap:wrap;gap:6px}
+.dp-tag{font-family:var(--mono);font-size:10px;color:var(--ink3);padding:4px 10px;border:1px solid var(--rule);background:var(--paper)}
+.dp-tag.a{border-color:var(--a-lt);color:var(--amber)}
+.dp-tag.t{border-color:var(--t-lt);color:var(--teal)}
+
+/* Tier II/III single nodes */
+.tier2-body{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.t2-left{padding:20px;border-right:1px solid var(--rule)}
+.t2-right{padding:20px}
+.tier3-body{padding:20px}
+
+/* ── GOVERNANCE SPLIT ── */
+.gov-split{display:grid;grid-template-columns:1fr 40px 1fr;gap:0;align-items:stretch;border:1px solid var(--rule);margin-top:28px}
+.gs-col{padding:24px 22px}
+.gs-col.cluster{background:var(--paper2)}
+.gs-col.enforcement{background:var(--a-bg)}
+.gs-arrow{display:flex;align-items:center;justify-content:center;border-left:1px solid var(--rule);border-right:1px solid var(--rule);background:var(--paper);font-family:var(--mono);font-size:11px;color:var(--ink4)}
+.gs-title{font-family:var(--serif);font-size:18px;margin-bottom:6px}
+.gs-where{font-family:var(--mono);font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink4);margin-bottom:10px}
+.gs-list{list-style:none;display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.gs-list li{font-size:13px;color:var(--ink3);padding-left:12px;position:relative}
+.gs-list li::before{content:'·';position:absolute;left:0;color:var(--amber)}
+.gs-rationale{margin-top:16px;padding-top:14px;border-top:1px solid var(--rule);font-size:13px;color:var(--ink3);font-style:italic;line-height:1.6}
+
+/* ── MLOPS TABLE ── */
+.mlt{width:100%;border-collapse:collapse;margin-top:20px}
+.mlt th{font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink4);padding:9px 14px;text-align:left;border-bottom:2px solid var(--ink);background:var(--paper2)}
+.mlt td{padding:11px 14px;border-bottom:1px solid var(--rule);font-size:14px;color:var(--ink2);vertical-align:top}
+.mlt tr:last-child td{border-bottom:none}
+.mlt tr:hover td{background:var(--paper2)}
+.mp{font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink4)}
+.mt{font-family:var(--mono);font-size:11px;color:var(--ink)}
+.mb{display:inline-block;font-family:var(--mono);font-size:8px;letter-spacing:.05em;text-transform:uppercase;padding:2px 5px;border-radius:2px;margin-left:4px}
+.mb.g{background:var(--a-bg);color:var(--amber);border:1px solid var(--a-lt)}
+.mb.i{background:var(--t-bg);color:var(--teal);border:1px solid var(--t-lt)}
+
+/* ── AP CRITERIA ── */
+.ap{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule);margin-top:20px}
+.apc{background:var(--paper);padding:18px 20px}
+.apn{font-family:var(--mono);font-size:11px;color:var(--amber);margin-bottom:5px}
+.apm{font-family:var(--serif);font-size:15px;margin-bottom:4px}
+.apd{font-size:13px;color:var(--ink3);line-height:1.5}
+
+/* ── ISR ── */
+.isr{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--rule);margin-top:20px}
+.ic{padding:18px;border-right:1px solid var(--rule)}
+.ic:last-child{border-right:none}
+.if{font-family:var(--mono);font-size:8px;letter-spacing:.1em;text-transform:uppercase;color:var(--amber);margin-bottom:3px}
+.ie{font-family:var(--serif);font-size:17px;margin-bottom:5px}
+.it{font-family:var(--mono);font-size:10px;color:var(--teal);margin-bottom:5px}
+.id{font-size:13px;color:var(--ink3);line-height:1.5}
+
+/* ── LAB SERIES ── */
+.lsg{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--rule);margin-top:20px}
+.ls{padding:24px 22px;border-right:1px solid var(--rule)}
+.ls:last-child{border-right:none}
+.ls.dim{opacity:.5}
+.lsl{font-family:var(--serif);font-size:52px;line-height:1;color:var(--rule);margin-bottom:8px}
+.lst{display:flex;gap:14px;margin-top:12px}
+.lsv{font-family:var(--mono);font-size:17px;color:var(--amber)}
+.lsk{font-family:var(--mono);font-size:9px;color:var(--ink4);text-transform:uppercase;letter-spacing:.05em;margin-top:2px}
+
+/* ── LAB LIST ── */
+.sh{font-family:var(--mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--amber);padding:7px 0;border-bottom:1px solid var(--rule)}
+.lr{display:grid;grid-template-columns:68px 1fr 72px;align-items:start;gap:14px;padding:12px 0;border-bottom:1px solid var(--rule2)}
+.lid{font-family:var(--mono);font-size:11px;color:var(--ink4);padding-top:3px}
+.lname{font-family:var(--serif);font-size:16px;margin-bottom:2px}
+.lhyp{font-size:13px;color:var(--ink3);line-height:1.5}
+.lstat{font-family:var(--mono);font-size:9px;letter-spacing:.06em;text-transform:uppercase;text-align:right;padding-top:3px}
+.lstat.d{color:var(--teal)}.lstat.ac{color:var(--amber)}.lstat.p{color:var(--ink4)}
+
+/* ── FIELD REPORTS ── */
+.fr{border:1px solid var(--rule);margin-bottom:20px}
+.frh{display:flex;justify-content:space-between;align-items:baseline;padding:12px 22px;background:var(--paper2);border-bottom:1px solid var(--rule)}
+.frd{font-family:var(--mono);font-size:11px;color:var(--ink);font-weight:500}
+.frw{font-family:var(--mono);font-size:9px;color:var(--ink4)}
+.frb{padding:20px 22px}
+.frt{font-family:var(--serif);font-size:20px;margin-bottom:16px}
+.frg{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.frl{font-family:var(--mono);font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--amber);margin-bottom:5px}
+.frl.t{color:var(--teal)}
+.frc p{font-size:13px;color:var(--ink3);line-height:1.6}
+.frn{padding:12px 22px;background:var(--paper2);border-top:1px solid var(--rule)}
+.frnl{font-family:var(--mono);font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink4);margin-bottom:4px}
+.frn p{font-size:13px;color:var(--ink3)}
+
+/* ── STATS ── */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--rule)}
+.sc{padding:24px 22px;border-right:1px solid var(--rule)}
+.sc:last-child{border-right:none}
+.sv{font-family:var(--mono);font-size:24px;color:var(--amber);margin-bottom:6px}
+.sd{font-size:14px;color:var(--ink3);line-height:1.5}
+
+/* ── ARC TIMELINE ── */
+.arc-tl{display:flex;align-items:flex-start;position:relative;margin:28px 0 0}
+.arc-tl::before{content:'';position:absolute;top:7px;left:0;right:0;height:1px;background:var(--rule)}
+.ae{flex:1;position:relative;padding-top:20px;cursor:pointer}
+.aedot{position:absolute;top:3px;left:0;width:10px;height:10px;border-radius:50%;background:var(--paper);border:2px solid var(--rule);transition:border-color .2s,background .2s}
+.ae.on .aedot,.ae:hover .aedot{border-color:var(--amber);background:var(--amber)}
+.aedates{font-family:var(--mono);font-size:9px;color:var(--ink4);margin-bottom:2px}
+.aename{font-family:var(--mono);font-size:11px;color:var(--ink);letter-spacing:.04em}
+.arc-p{display:none;border:1px solid var(--rule);background:var(--paper2);padding:24px 28px}
+.arc-p.on{display:grid;grid-template-columns:1fr 1fr;gap:36px}
+.asg{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.asl{font-family:var(--mono);font-size:9px;text-transform:uppercase;letter-spacing:.07em;color:var(--ink4);margin-bottom:2px}
+.asv{font-family:var(--mono);font-size:12px;color:var(--ink2)}
+
+/* ── CA CARDS ── */
+.ca{border-top:2px solid var(--ink);padding-top:16px;cursor:pointer;transition:opacity .15s}
+.ca:hover{opacity:.75}
+.can{font-family:var(--mono);font-size:10px;color:var(--ink4);margin-bottom:6px}
+.cat{font-family:var(--serif);font-size:18px;margin-bottom:6px;line-height:1.25}
+.cad{font-size:13px;color:var(--ink3);line-height:1.5}
+
+/* ── FOOTER ── */
+footer{border-top:3px solid var(--ink);padding:28px 0 20px;margin-top:56px}
+.fi{max-width:var(--max);margin:0 auto;padding:0 40px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:28px;align-items:start}
+.fb{font-family:var(--mono);font-size:12px;color:var(--ink)}
+.fl{list-style:none;display:flex;flex-direction:column;gap:5px}
+.fl a{font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink4);transition:color .15s}
+.fl a:hover{color:var(--ink)}
+.fn{font-family:var(--mono);font-size:10px;color:var(--ink4);line-height:1.6}
+
+/* REVEAL */
+.rev{opacity:0;transform:translateY(12px);transition:opacity .45s ease,transform .45s ease}
+.rev.vis{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="ni">
+    <span class="nl">macsweeney<span>.</span>tech</span>
+    <ul class="nv">
+      <li><a href="#">Arc</a></li>
+      <li><a href="#">Terminal</a></li>
+      <li><a href="#">Developer</a></li>
+      <li><a href="#" class="on">Silicon</a></li>
+      <li><a href="#">Intelligence</a></li>
+    </ul>
+    <a href="https://agentincommand.ai" target="_blank" class="nb">Agent in Command</a>
+  </div>
+</nav>
+
+
+<!-- ══════════════════════════════════════
+     1. HERO
+     ══════════════════════════════════════ -->
+<section style="border-bottom:3px solid var(--ink);padding:48px 0 40px">
+  <div class="wrap">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px">
+      <div class="ring"><div class="ring-i"></div></div>
+      <span class="lbl a">Silicon</span>
+    </div>
+    <h1 style="font-size:clamp(36px,5.5vw,64px);max-width:680px;margin-bottom:16px">
+      Apple Silicon,<br>Kubernetes, and<br>
+      <em style="color:var(--amber)">governed inference.</em>
+    </h1>
+    <p style="max-width:560px;font-size:17px;color:var(--ink3);margin-bottom:24px">
+      A room-scale platform for DevOps, MLOps, and governed edge AI — six Intel Mac Minis running K3s, an M4 Pro as the enforcement boundary, and a Mac Studio as the inference substrate. The hardware is the argument. The governance architecture is the thesis.
+    </p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <a href="#the-forge" class="btn bi">The Forge →</a>
+      <a href="#gov-split" class="btn bo">Governance split</a>
+      <a href="#ap" class="btn ba">Agency Paradox, implemented</a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════
+     2. DISCIPLINE ARC
+     ══════════════════════════════════════ -->
+<section class="sec" id="disc">
+  <div class="wrap">
+    <div class="rev">
+      <span class="kick">The Discipline Arc</span>
+      <h2 style="font-size:clamp(22px,3vw,36px);margin-bottom:10px">DevOps gave us the discipline.<br>MLOps extends it to models.</h2>
+      <p style="max-width:560px;color:var(--ink3);margin-bottom:28px">The Forge runs the full progression. GitOps, observability, and CI/CD govern the platform. The same tools — extended — govern the model lifecycle. A third layer governs inference: intent, composition, evidence. That third layer is where ClawLaw lives.</p>
+    </div>
+
+    <div class="evo rev">
+      <div class="ec">
+        <div class="en">01 · DevOps</div>
+        <h3 style="margin-bottom:7px">Ship reliably.</h3>
+        <p style="font-size:14px;color:var(--ink3)">Declarative infrastructure, GitOps operators, continuous observability, CI/CD. The control-plane pattern: govern complex systems through declared intent and continuous reconciliation.</p>
+        <div class="etags"><span class="et">ArgoCD</span><span class="et">Prometheus</span><span class="et">Kyverno</span><span class="et">GitHub Actions</span></div>
+        <div class="ea">→</div>
+      </div>
+      <div class="ec hi">
+        <div class="en">02 · MLOps</div>
+        <h3 style="margin-bottom:7px">Same tools.<br>Different artifact class.</h3>
+        <p style="font-size:14px;color:var(--ink3)">Model registries, training job orchestration, inference serving, drift detection. The same GitOps operators that deploy services deploy models. Same observability stack, pointed at model health.</p>
+        <div class="etags"><span class="et a">Model registry</span><span class="et a">Drift detection</span><span class="et a">Inference serving</span><span class="et a">Experiment tracking</span></div>
+        <div class="ea">→</div>
+      </div>
+      <div class="ec">
+        <div class="en">03 · Governed Inference</div>
+        <h3 style="margin-bottom:7px">What both leave<br>unaddressed.</h3>
+        <p style="font-size:14px;color:var(--ink3)">DevOps and MLOps govern structure. Neither governs intent. ClawLaw addresses the gap: intent evaluation, composition tracking, evidence chain, human escalation as a first-class policy outcome.</p>
+        <div class="etags"><span class="et t">ClawLaw</span><span class="et t">Evidence chain</span><span class="et t">Composition tracing</span><span class="et t">ALLOW · DENY · ESCALATE</span></div>
+      </div>
+    </div>
+
+    <!-- Pipeline -->
+    <div class="rev" style="margin-top:24px">
+      <div class="lbl" style="margin-bottom:10px">The full pipeline — git commit to evidence record</div>
+      <div class="pipe">
+        <div class="pipe-inner">
+          <div class="ps"><div class="pp">Source</div><div class="pn">Git commit</div><div class="pt t">GitHub</div></div>
+          <div class="pc">→</div>
+          <div class="ps"><div class="pp">CI</div><div class="pn">Build · lint · test</div><div class="pt t">GitHub Actions</div></div>
+          <div class="pc">→</div>
+          <div class="ps"><div class="pp">Artifact</div><div class="pn">Image / model</div><div class="pt t">Harbor · OCI</div></div>
+          <div class="pc">→</div>
+          <div class="ps"><div class="pp">GitOps</div><div class="pn">ArgoCD sync</div><div class="pt t">Drift → reconcile</div></div>
+          <div class="pc">→</div>
+          <div class="ps"><div class="pp">Platform</div><div class="pn">K3s deploy</div><div class="pt t">Kyverno gate</div></div>
+          <div class="pc">→</div>
+          <div class="ps gov"><div class="pp">Governance</div><div class="pn">ClawLaw gate</div><div class="pt">Allow · Deny · Escalate</div></div>
+          <div class="pc">→</div>
+          <div class="ps"><div class="pp">Inference</div><div class="pn">Ollama · MLX</div><div class="pt t">M4 Pro · ANE</div></div>
+          <div class="pc">→</div>
+          <div class="ps"><div class="pp">Observability</div><div class="pn">Metrics · Logs · Traces</div><div class="pt t">Prometheus · Loki</div></div>
+          <div class="pc">→</div>
+          <div class="ps gov"><div class="pp">Evidence</div><div class="pn">Provenance record</div><div class="pt">Audit · MinIO</div></div>
+        </div>
+      </div>
+      <p class="lbl" style="text-align:right;margin-top:5px">Governance gates highlighted amber · every inference action traverses the full chain</p>
+    </div>
+  </div>
+</section>
+
+<div class="rule"></div>
+
+
+<!-- ══════════════════════════════════════
+     3. THE FORGE — THREE TIERS
+     ══════════════════════════════════════ -->
+<section class="sec" id="the-forge">
+  <div class="wrap">
+    <div class="rev">
+      <span class="kick">The Infrastructure Substrate</span>
+      <h2 style="font-size:clamp(22px,3vw,36px);margin-bottom:10px">Three tiers. One governed platform.</h2>
+      <p style="max-width:560px;color:var(--ink3);font-style:italic;margin-bottom:6px">
+        Tier I is the MLOps control plane. Tier II is the governed execution boundary. Tier III is the high-capacity inference substrate. Each tier has a distinct operational role. The boundaries between them are deliberate. Click any node to inspect it.
+      </p>
+    </div>
+
+    <div class="tiers rev">
+
+      <!-- TIER I -->
+      <div class="tier">
+        <div class="tier-hdr">
+          <span class="tier-title">Tier I · The Forge · Platform Layer · K3s v1.28.4</span>
+          <span class="tier-badge tb-gray">MLOps control plane · 6 nodes Intel Mac Mini</span>
+        </div>
+        <div class="tier-body">
+          <div class="nodes-grid" id="tier1-nodes">
+            <div class="node-cell sel" onclick="selNode('ctrl01')" id="nc-ctrl01">
+              <div class="nd"><div class="ndot g"></div><div class="nname">k3s-ctrl-01</div></div>
+              <div class="nrole">Control plane</div>
+              <div class="nsvcs"><span class="nsvc x">etcd</span><span class="nsvc x">API server</span></div>
+            </div>
+            <div class="node-cell" onclick="selNode('w01')" id="nc-w01">
+              <div class="nd"><div class="ndot g"></div><div class="nname">k3s-worker-01</div></div>
+              <div class="nrole">Workloads</div>
+              <div class="nsvcs"><span class="nsvc">Harbor</span><span class="nsvc">Vault</span></div>
+            </div>
+            <div class="node-cell" onclick="selNode('w02')" id="nc-w02">
+              <div class="nd"><div class="ndot g"></div><div class="nname">k3s-worker-02</div></div>
+              <div class="nrole">Agent ingress</div>
+              <div class="nsvcs"><span class="nsvc">Nginx</span><span class="nsvc">ClawLaw proxy</span></div>
+            </div>
+            <div class="node-cell" onclick="selNode('w03')" id="nc-w03">
+              <div class="nd"><div class="ndot g"></div><div class="nname">k3s-worker-03</div></div>
+              <div class="nrole">Delivery pipeline</div>
+              <div class="nsvcs"><span class="nsvc">ArgoCD</span><span class="nsvc x">GH Actions</span></div>
+            </div>
+            <div class="node-cell" onclick="selNode('w04')" id="nc-w04">
+              <div class="nd"><div class="ndot g"></div><div class="nname">k3s-worker-04</div></div>
+              <div class="nrole">Artifact store</div>
+              <div class="nsvcs"><span class="nsvc x">PostgreSQL</span><span class="nsvc x">MinIO</span></div>
+            </div>
+            <div class="node-cell" onclick="selNode('w05')" id="nc-w05">
+              <div class="nd"><div class="ndot g"></div><div class="nname">k3s-worker-05</div></div>
+              <div class="nrole">Telemetry · audit</div>
+              <div class="nsvcs"><span class="nsvc t">Prometheus</span><span class="nsvc t">Loki</span></div>
+            </div>
+          </div>
+          <!-- Proposed node -->
+          <div style="display:grid;grid-template-columns:1fr 2fr;gap:1px;background:var(--rule)">
+            <div class="node-cell proposed" onclick="selNode('w06')" id="nc-w06">
+              <div class="nd"><div class="ndot x"></div><div class="nname" style="color:var(--ink4)">k3s-worker-06</div></div>
+              <div class="nrole">Apple Silicon inference</div>
+              <div class="nsvcs"><span class="nsvc x">Proposed</span></div>
+            </div>
+            <div style="background:var(--paper);padding:10px 14px;display:flex;align-items:center;gap:10px">
+              <div style="font-family:var(--mono);font-size:9px;color:var(--ink4);line-height:1.6">
+                <span style="color:var(--amber);margin-right:6px">PROPOSED</span>Older Mac Studio joining as K3s worker. Role: bring inference inside the cluster as a schedulable workload, completing the MLOps pipeline end to end. Introduces ARM64 node to an x86 cluster — real heterogeneous scheduling.
+              </div>
+            </div>
+          </div>
+
+          <!-- Detail panel -->
+          <div class="detail-panel open" id="dp-ctrl01">
+            <div>
+              <div class="lbl a" style="margin-bottom:4px">Control plane</div>
+              <h3 style="margin-bottom:12px">k3s-ctrl-01</h3>
+              <div class="dp-spec">
+                <div><div class="dsl">Hardware</div><div class="dsv">Intel i5 · 16GB RAM</div></div>
+                <div><div class="dsl">OS</div><div class="dsv">Ubuntu 22.04 LTS</div></div>
+                <div><div class="dsl">Storage</div><div class="dsv">256GB SSD</div></div>
+                <div><div class="dsl">Network</div><div class="dsv">1GbE · .101</div></div>
+              </div>
+              <div class="dp-svcs-lbl">Services</div>
+              <div class="dp-tags"><span class="dp-tag">K3s API server</span><span class="dp-tag">etcd</span><span class="dp-tag">kube-scheduler</span><span class="dp-tag">controller-mgr</span></div>
+            </div>
+            <div>
+              <p style="font-size:14px;color:var(--ink3)">Single control node in the current configuration. Three-node HA control plane is a Phase 2 milestone. The single-node control plane is an accepted risk at Phase 1 — the cluster's primary role is platform development and operational learning, not production SLA enforcement.</p>
+            </div>
+          </div>
+          <div class="detail-panel" id="dp-w01">
+            <div>
+              <div class="lbl" style="margin-bottom:4px">Worker · Workloads</div>
+              <h3 style="margin-bottom:12px">k3s-worker-01</h3>
+              <div class="dp-spec">
+                <div><div class="dsl">Hardware</div><div class="dsv">Intel i5 · 16GB RAM</div></div>
+                <div><div class="dsl">OS</div><div class="dsv">Ubuntu 22.04 LTS</div></div>
+                <div><div class="dsl">Storage</div><div class="dsv">512GB SSD</div></div>
+                <div><div class="dsl">Network</div><div class="dsv">1GbE · .111</div></div>
+              </div>
+              <div class="dp-svcs-lbl">Services</div>
+              <div class="dp-tags"><span class="dp-tag a">Harbor registry</span><span class="dp-tag">Vault</span><span class="dp-tag">Primary workloads</span></div>
+            </div>
+            <div><p style="font-size:14px;color:var(--ink3)">Harbor is the center of gravity for the MLOps lifecycle — every model artifact, container image, and versioned weight file is promoted through this node. Harbor stores OCI artifacts, which means model weights and container images share the same registry, promotion pipeline, and access control model.</p></div>
+          </div>
+          <div class="detail-panel" id="dp-w02">
+            <div>
+              <div class="lbl" style="margin-bottom:4px">Worker · Agent ingress</div>
+              <h3 style="margin-bottom:12px">k3s-worker-02</h3>
+              <div class="dp-spec">
+                <div><div class="dsl">Hardware</div><div class="dsv">Intel i5 · 16GB RAM</div></div>
+                <div><div class="dsl">OS</div><div class="dsv">Ubuntu 22.04 LTS</div></div>
+                <div><div class="dsl">Storage</div><div class="dsv">256GB SSD</div></div>
+                <div><div class="dsl">Network</div><div class="dsv">1GbE · .112</div></div>
+              </div>
+              <div class="dp-svcs-lbl">Services</div>
+              <div class="dp-tags"><span class="dp-tag">Nginx ingress</span><span class="dp-tag a">ClawLaw proxy</span></div>
+            </div>
+            <div><p style="font-size:14px;color:var(--ink3)">This node carries the policy management component of the governance architecture. The ClawLaw proxy manages policy rules, risk thresholds, escalation criteria, and routes enforcement decisions to the M4 Pro boundary. Policy management lives here — observable via GitOps, versioned in Harbor, monitored by the telemetry node. Policy enforcement lives on the M4 Pro.</p></div>
+          </div>
+          <div class="detail-panel" id="dp-w03">
+            <div>
+              <div class="lbl" style="margin-bottom:4px">Worker · Delivery pipeline</div>
+              <h3 style="margin-bottom:12px">k3s-worker-03</h3>
+              <div class="dp-spec">
+                <div><div class="dsl">Hardware</div><div class="dsv">Intel i5 · 16GB RAM</div></div>
+                <div><div class="dsl">OS</div><div class="dsv">Ubuntu 22.04 LTS</div></div>
+                <div><div class="dsl">Storage</div><div class="dsv">256GB SSD</div></div>
+                <div><div class="dsl">Network</div><div class="dsv">1GbE · .113</div></div>
+              </div>
+              <div class="dp-svcs-lbl">Services</div>
+              <div class="dp-tags"><span class="dp-tag">ArgoCD</span><span class="dp-tag">GitHub Actions runner</span><span class="dp-tag">Kyverno</span></div>
+            </div>
+            <div><p style="font-size:14px;color:var(--ink3)">The node that translates source control events into cluster state changes. GitHub Actions runs CI pipelines here. ArgoCD detects drift between the Git-declared state and live cluster state and reconciles. Kyverno validates manifests before admission. This node makes GitOps operational, not theoretical.</p></div>
+          </div>
+          <div class="detail-panel" id="dp-w04">
+            <div>
+              <div class="lbl" style="margin-bottom:4px">Worker · Artifact store</div>
+              <h3 style="margin-bottom:12px">k3s-worker-04</h3>
+              <div class="dp-spec">
+                <div><div class="dsl">Hardware</div><div class="dsv">Intel i5 · 16GB RAM</div></div>
+                <div><div class="dsl">OS</div><div class="dsv">Ubuntu 22.04 LTS</div></div>
+                <div><div class="dsl">Storage</div><div class="dsv">1TB SSD</div></div>
+                <div><div class="dsl">Network</div><div class="dsv">1GbE · .114</div></div>
+              </div>
+              <div class="dp-svcs-lbl">Services</div>
+              <div class="dp-tags"><span class="dp-tag">PostgreSQL</span><span class="dp-tag">MinIO</span></div>
+            </div>
+            <div><p style="font-size:14px;color:var(--ink3)">Persistent storage for structured data and unstructured artifacts: training datasets, evaluation results, experiment records, and the governance evidence records that close the audit loop. MinIO provides S3-compatible object storage, which means Velero can use it as a cluster backup target alongside its role in the MLOps artifact pipeline.</p></div>
+          </div>
+          <div class="detail-panel" id="dp-w05">
+            <div>
+              <div class="lbl" style="margin-bottom:4px">Worker · Telemetry · audit</div>
+              <h3 style="margin-bottom:12px">k3s-worker-05</h3>
+              <div class="dp-spec">
+                <div><div class="dsl">Hardware</div><div class="dsv">Intel i5 · 16GB RAM</div></div>
+                <div><div class="dsl">OS</div><div class="dsv">Ubuntu 22.04 LTS</div></div>
+                <div><div class="dsl">Storage</div><div class="dsv">512GB SSD (metrics)</div></div>
+                <div><div class="dsl">Network</div><div class="dsv">1GbE · .115</div></div>
+              </div>
+              <div class="dp-svcs-lbl">Services</div>
+              <div class="dp-tags"><span class="dp-tag t">Prometheus</span><span class="dp-tag t">Grafana</span><span class="dp-tag t">Loki</span><span class="dp-tag t">Alertmanager</span><span class="dp-tag t">Tempo</span></div>
+            </div>
+            <div><p style="font-size:14px;color:var(--ink3)">Dedicated observability node. Isolation is deliberate: when any other node is misbehaving, the telemetry node must remain functional and observable. Mixing observability with general workloads defeats its purpose under pressure. This node captures both infrastructure metrics and inference metrics — the ISR model applied to the same stack.</p></div>
+          </div>
+          <div class="detail-panel" id="dp-w06">
+            <div>
+              <div class="lbl" style="margin-bottom:4px;color:var(--ink4)">Worker · Proposed · Apple Silicon inference</div>
+              <h3 style="margin-bottom:12px;color:var(--ink3)">k3s-worker-06</h3>
+              <div class="dp-spec">
+                <div><div class="dsl">Hardware</div><div class="dsv" style="color:var(--ink4)">Mac Studio (older) · ARM64</div></div>
+                <div><div class="dsl">Unified memory</div><div class="dsv" style="color:var(--ink4)">24GB+</div></div>
+                <div><div class="dsl">Status</div><div class="dsv" style="color:var(--amber)">Proposed · not yet provisioned</div></div>
+                <div><div class="dsl">Role</div><div class="dsv" style="color:var(--ink4)">ARM64 inference endpoint</div></div>
+              </div>
+              <div class="dp-svcs-lbl">Planned services</div>
+              <div class="dp-tags"><span class="dp-tag">Ollama</span><span class="dp-tag">MLX</span><span class="dp-tag">K3s agent</span></div>
+            </div>
+            <div><p style="font-size:14px;color:var(--ink3)">Without this node, inference is never a Kubernetes workload. The MLOps pipeline cannot close inside the cluster. With this node, training → registry → inference deployment → metrics → governance → evidence becomes a single operational loop managed by GitOps. Introduces heterogeneous scheduling — ARM64 inference workloads routed via node affinity and taints alongside x86 platform workloads.</p></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TIER II -->
+      <div class="tier">
+        <div class="tier-hdr">
+          <span class="tier-title">Tier II · Governed Execution Boundary · ClawLaw v0.3.2</span>
+          <span class="tier-badge tb-amber">Pre-commit gate · fail-closed</span>
+        </div>
+        <div class="tier2-body">
+          <div class="t2-left">
+            <div class="nd" style="margin-bottom:8px"><div class="ndot a"></div><div class="nname" style="font-size:13px">Mac Mini M4 Pro · 64GB unified memory</div></div>
+            <p style="font-size:13px;color:var(--ink3);margin-bottom:12px">Every proposed action passes through the ClawLaw pre-commit gate before execution. The agent cannot modify or bypass the layer governing it.</p>
+            <div class="dp-tags" style="margin-bottom:10px">
+              <span class="dp-tag a">ClawLaw enforcement</span><span class="dp-tag">Ollama</span><span class="dp-tag">MLX</span><span class="dp-tag">OpenClaw</span>
+            </div>
+            <div style="font-family:var(--mono);font-size:10px;color:var(--ink3);padding:10px 12px;background:var(--a-bg);border:1px solid var(--a-lt)">
+              ALLOW &nbsp;·&nbsp; DENY &nbsp;·&nbsp; ESCALATE<br>
+              <span style="color:var(--ink4);font-size:9px">Median gate latency: 3.2ms · P99: 14.7ms</span>
+            </div>
+          </div>
+          <div class="t2-right">
+            <div style="font-family:var(--mono);font-size:9px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink4);margin-bottom:8px">Why enforcement lives here</div>
+            <p style="font-size:13px;color:var(--ink3)">Physical separation preserves Agency Paradox criterion 01: the governance layer is structurally independent of the workloads it governs. An agent running inside K3s on Tier I operates on a different machine from the enforcement process evaluating its actions. The cluster cannot redeploy or modify the enforcement boundary.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- TIER III -->
+      <div class="tier">
+        <div class="tier-hdr">
+          <span class="tier-title">Tier III · Inference Substrate</span>
+          <span class="tier-badge tb-teal">Not a K3s node · behind ClawLaw gate</span>
+        </div>
+        <div class="tier3-body">
+          <div class="g2" style="gap:28px;align-items:start">
+            <div>
+              <div class="nd" style="margin-bottom:8px"><div class="ndot t"></div><div class="nname" style="font-size:13px">Mac Studio · 192GB unified memory</div></div>
+              <p style="font-size:13px;color:var(--ink3);margin-bottom:12px">High-capacity inference substrate. Not a cluster workload. Model serving runs behind the ClawLaw gate — inference requests arrive from Tier II on ALLOW, execute here, return through the evidence record.</p>
+              <div class="dp-tags">
+                <span class="dp-tag t">Ollama</span><span class="dp-tag t">MLX</span><span class="dp-tag t">Neural Engine</span>
+              </div>
+            </div>
+            <div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+                <div style="padding:12px;background:var(--t-bg);border:1px solid var(--t-lt)">
+                  <div class="dsl" style="margin-bottom:4px">70B model footprint</div>
+                  <div style="font-family:var(--mono);font-size:13px;color:var(--teal)">~40GB used</div>
+                  <div style="font-family:var(--mono);font-size:10px;color:var(--ink4)">150GB headroom</div>
+                </div>
+                <div style="padding:12px;background:var(--t-bg);border:1px solid var(--t-lt)">
+                  <div class="dsl" style="margin-bottom:4px">Generation speed</div>
+                  <div style="font-family:var(--mono);font-size:13px;color:var(--teal)">~38 tok/s</div>
+                  <div style="font-family:var(--mono);font-size:10px;color:var(--ink4)">70B interactive</div>
+                </div>
+              </div>
+              <p style="font-size:12px;color:var(--ink4);margin-top:10px;font-style:italic">The M5 Ultra is the natural next evolutionary step for this tier — same architecture, substantially increased capacity. The governance layer does not change when the hardware upgrades.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div><!-- /tiers -->
+  </div>
+</section>
+
+<div class="rule"></div>
+
+
+<!-- ══════════════════════════════════════
+     4. GOVERNANCE SPLIT
+     ══════════════════════════════════════ -->
+<section class="sec" id="gov-split">
+  <div class="wrap">
+    <div class="rev">
+      <span class="kick">The Governance Split</span>
+      <h2 style="font-size:clamp(22px,3vw,36px);margin-bottom:10px">The central architectural decision.</h2>
+      <p style="max-width:580px;color:var(--ink3)">Moving inference inside K3s enables the full MLOps story but creates a governance question: if governance runs inside the same cluster as the agent it governs, separation of governance weakens. The resolution is a split — not a compromise.</p>
+    </div>
+
+    <div class="gov-split rev">
+      <div class="gs-col cluster">
+        <div class="gs-where">Policy management · lives inside the cluster · worker-02</div>
+        <div class="gs-title">Governance as a platform service.</div>
+        <p style="font-size:14px;color:var(--ink3);margin-bottom:0">Policy rules, risk thresholds, escalation criteria, and version history are cluster services — managed via GitOps, deployed by ArgoCD, versioned in Harbor, observable through the telemetry node.</p>
+        <ul class="gs-list">
+          <li>Policy changes are reviewed, versioned, and promoted through the same pipeline as application configuration</li>
+          <li>Governance policy is observable through Prometheus and Loki — alertable, auditable, improvable</li>
+          <li>The audit trail for policy changes is the Git commit log</li>
+        </ul>
+        <div class="gs-rationale">This is operationally honest. In production AI systems, governance policy cannot run on dedicated external hardware indefinitely. It must be managed at platform scale.</div>
+      </div>
+      <div class="gs-arrow">policy<br>↓<br>push</div>
+      <div class="gs-col enforcement">
+        <div class="gs-where">Policy enforcement · lives on the M4 Pro · Tier II boundary</div>
+        <div class="gs-title">Enforcement at the physical boundary.</div>
+        <p style="font-size:14px;color:var(--ink3);margin-bottom:0">The pre-commit gate that evaluates each action and issues a verdict runs on hardware the cluster cannot reach as a workload. The cluster pushes updated policy to the enforcement layer. The enforcement layer applies it.</p>
+        <ul class="gs-list">
+          <li>An agent operating inside K3s cannot modify the enforcement process — it runs on a separate machine</li>
+          <li>Cluster compromise does not compromise governance simultaneously</li>
+          <li>Agency Paradox criterion 01 — separation of governance — holds where it matters: at enforcement</li>
+        </ul>
+        <div class="gs-rationale">This is the pattern used in hardware security modules, Kubernetes admission webhooks, and network access control. Policy declared centrally. Enforced at the structural boundary.</div>
+      </div>
+    </div>
+
+    <div class="rev" style="margin-top:24px;padding:20px 24px;border:1px solid var(--rule);background:var(--paper2)">
+      <div class="g2" style="gap:32px;align-items:center">
+        <div>
+          <div class="lbl a" style="margin-bottom:6px">The result</div>
+          <p style="font-size:15px;color:var(--ink2)">The Forge runs the full MLOps lifecycle inside a single operational environment — inference is a schedulable cluster workload, the model lifecycle is GitOps-managed — while preserving the structural governance boundary that makes ClawLaw meaningful rather than cosmetic.</p>
+        </div>
+        <div>
+          <div class="lbl" style="margin-bottom:6px">This pattern generalises</div>
+          <p style="font-size:14px;color:var(--ink3)">Any governed AI system at scale needs this split. The Forge demonstrates it concretely. That is the position paper: <em>policy management as a platform service, enforcement at a structural boundary, with a verified distribution channel between them.</em></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="rule"></div>
+
+
+<!-- ══════════════════════════════════════
+     5. MLOPS ARCHITECTURE
+     ══════════════════════════════════════ -->
+<section class="sec" id="mlops">
+  <div class="wrap">
+    <div class="rev">
+      <span class="kick">MLOps Architecture</span>
+      <h2 style="font-size:clamp(22px,3vw,36px);margin-bottom:10px">The model lifecycle, end to end.</h2>
+      <p style="max-width:560px;color:var(--ink3);margin-bottom:24px">The ISR intelligence model applies to both infrastructure and inference. Reconnaissance/Logs, Surveillance/Metrics, Intelligence/Traces — each signal answers a different operational question. Conflating them produces dashboards that look impressive and tell you nothing under pressure.</p>
+    </div>
+
+    <div class="isr rev">
+      <div class="ic"><div class="if">Reconnaissance</div><div class="ie">Logs</div><div class="it">Loki</div><div class="id">Open-ended investigation. Unknown-territory queries. What happened in that training run. What the agent did in session.</div></div>
+      <div class="ic"><div class="if">Surveillance</div><div class="ie">Metrics</div><div class="it">Prometheus · Grafana</div><div class="id">Continuous monitoring of known indicators. Token throughput, latency p95/p99, governance evaluation time, drift scores.</div></div>
+      <div class="ic"><div class="if">Intelligence</div><div class="ie">Traces</div><div class="it">Tempo · OpenTelemetry</div><div class="id">Reconstruct what happened. Distributed request traces from prompt to inference to governed action to output.</div></div>
+    </div>
+
+    <table class="mlt rev" style="margin-top:24px">
+      <thead><tr><th>Phase</th><th>Tool</th><th>Role on The Forge</th></tr></thead>
+      <tbody>
+        <tr><td class="mp">Model Registry</td><td class="mt">Harbor <span class="mb i">OCI</span></td><td>Versioned storage for quantized weights and containers. Same registry, same GitOps promotion pipeline, same access controls.</td></tr>
+        <tr><td class="mp">Training</td><td class="mt">K8s Jobs · ArgoCD</td><td>Training runs as GitOps-managed Kubernetes Jobs — declared, reproducible. Constitutional wrapper enforces parameter budget, detects loss anomalies before the backward pass.</td></tr>
+        <tr><td class="mp">Local Inference</td><td class="mt">Ollama · MLX <span class="mb g">Edge</span></td><td>On-device via M4 Pro. 32–70B quantized models in the unified memory budget. No cloud dependency. Zero-copy tensor ops via Neural Engine.</td></tr>
+        <tr><td class="mp">Model Metrics</td><td class="mt">Prometheus · Grafana <span class="mb i">Surveillance</span></td><td>Token throughput, latency p95/p99, error rates, governance evaluation time. Same stack as infrastructure metrics — worker-05.</td></tr>
+        <tr><td class="mp">Drift Monitoring</td><td class="mt">Loki + rules <span class="mb i">Reconnaissance</span></td><td>Open-ended investigation of output degradation. Composition tracer detects session-level behavioral drift before it reaches the output boundary.</td></tr>
+        <tr><td class="mp">Governance Gate</td><td class="mt">ClawLaw <span class="mb g">Constitutional</span></td><td>Pre-commit evaluation of every proposed action. Policy managed on worker-02. Enforcement on M4 Pro. Allow · Deny · Escalate · Record.</td></tr>
+        <tr><td class="mp">Evidence Chain</td><td class="mt">MinIO · worker-04 <span class="mb g">Audit</span></td><td>Full provenance from prompt to inference action to execution to outcome. The MLOps experiment record and the governance audit record are the same object.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<div class="rule"></div>
+
+
+<!-- ══════════════════════════════════════
+     6. AGENCY PARADOX
+     ══════════════════════════════════════ -->
+<section class="sec" id="ap">
+  <div class="wrap">
+    <div class="rev">
+      <span class="kick">The Governed Lab</span>
+      <h2 style="font-size:clamp(22px,3vw,36px);margin-bottom:10px">The Agency Paradox, implemented.</h2>
+      <p style="max-width:560px;color:var(--ink3);font-style:italic">Nine criteria. Three hardware tiers. The individually-approved actions that collectively constitute scope creep — the composition problem — is the central argument. The cluster makes it observable.</p>
+    </div>
+
+    <div class="ap rev">
+      <div class="apc"><div class="apn">01</div><div class="apm">Separation of governance</div><div class="apd">The governance layer is structurally independent. The enforcement boundary runs on hardware the governed agent cannot reach.</div></div>
+      <div class="apc"><div class="apn">02</div><div class="apm">Determinism</div><div class="apd">Same action, same policy, same session state → same verdict. Governance cannot be probabilistic where the agent is probabilistic.</div></div>
+      <div class="apc"><div class="apn">03</div><div class="apm">Fail-closed default</div><div class="apd">When the gate cannot evaluate, the default is denial. Uncertainty resolves to restriction, not permission.</div></div>
+      <div class="apc"><div class="apn">04</div><div class="apm">Compositional evidence</div><div class="apd">Each action is recorded with full context. Evidence accumulates into a provenance chain that reconstructs the session.</div></div>
+      <div class="apc"><div class="apn">05</div><div class="apm">Composition-aware evaluation</div><div class="apd">Actions evaluated in sequence context, not isolation. The composition problem — individually valid actions constituting collective scope creep — is detectable.</div></div>
+      <div class="apc"><div class="apn">06</div><div class="apm">Substrate independence</div><div class="apd">Governance operates regardless of which model produces the action or which hardware executes inference.</div></div>
+      <div class="apc"><div class="apn">07</div><div class="apm">Principal observability</div><div class="apd">The human principal can inspect the full governance record. The system does not obscure what it decided or why.</div></div>
+      <div class="apc"><div class="apn">08</div><div class="apm">Knowledge substrate currency</div><div class="apd">Local inference means the knowledge substrate is updated and versioned without cloud dependency or third-party availability constraints.</div></div>
+      <div class="apc" style="border-left:2px solid var(--teal)"><div class="apn" style="color:var(--teal)">09</div><div class="apm">Auditability across the model lifecycle</div><div class="apd">The evidence chain spans training artifact through inference call to governed action. MLOps experiment tracking and governance audit are the same record.</div></div>
+    </div>
+
+    <!-- Where Kyverno ends -->
+    <div class="rev" style="margin-top:24px;border:1px solid var(--rule);padding:28px;background:var(--paper2)">
+      <div class="g2" style="gap:36px;align-items:start">
+        <div>
+          <span class="kick">The governance distinction</span>
+          <h3 style="margin-bottom:10px">Where Kyverno ends.</h3>
+          <p style="font-size:14px;color:var(--ink3);margin-bottom:10px">Kyverno enforces structural rules at admission: does this resource conform to declared constraints? It does not evaluate intent. It does not track composition across a session. It does not issue escalations to human review.</p>
+          <p style="font-size:14px;color:var(--ink3)">ClawLaw addresses what admission control cannot. The Forge is where that claim is demonstrated under operational conditions, not stated as a thesis.</p>
+          <div style="margin-top:16px"><a href="#" class="btn bi">Read the position paper →</a></div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <div style="border-left:2px solid var(--rule);padding-left:14px"><div class="lbl" style="margin-bottom:3px">What Kyverno does well</div><p style="font-size:13px;color:var(--ink3)">Admission control, resource validation, static structural rules. Deterministic decisions on deterministic inputs at the Kubernetes API boundary.</p></div>
+          <div style="border-left:2px solid var(--amber);padding-left:14px"><div class="lbl a" style="margin-bottom:3px">What Kyverno cannot do</div><p style="font-size:13px;color:var(--ink3)">Reason about intent. Track composition across a session. Issue probabilistic risk scores. Route to human escalation as a policy outcome. Trace provenance from prompt to execution.</p></div>
+          <div style="border-left:2px solid var(--teal);padding-left:14px"><div class="lbl t" style="margin-bottom:3px">Where ClawLaw begins</div><p style="font-size:13px;color:var(--ink3)">Propose → Evaluate → Allow / Deny / Escalate → Record. Intent-aware. Composition-tracking. Evidence-generating. Human-in-the-loop when the action warrants it.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="rule"></div>
+
+
+<!-- ══════════════════════════════════════
+     7. LAB SERIES + LIST
+     ══════════════════════════════════════ -->
+<section class="sec" id="labs">
+  <div class="wrap">
+    <div class="rev">
+      <span class="kick">Lab Series · Darwin · OpenClaw · Prometheus</span>
+      <h2 style="font-size:clamp(22px,3vw,36px);margin-bottom:10px">Three series. One governed lab.</h2>
+      <p style="max-width:560px;color:var(--ink3);font-style:italic;margin-bottom:14px">Darwin investigates recursive learning. OpenClaw builds governed automation end to end. Prometheus is where the lab becomes MLOps — drift detection, latency SLOs, inference reliability as continuous operational discipline.</p>
+      <a href="#" class="btn bo">Enter the lab →</a>
+    </div>
+    <div class="lsg rev">
+      <div class="ls"><div class="lsl">A</div><span class="kick">Series A</span><h3 style="margin-bottom:7px">Darwin</h3><p style="font-size:13px;color:var(--ink3)">Can a local model improve by iterating on its own outputs under governance? Behavioral consistency, self-critique loops, composition drift, recursive ceiling.</p><div class="lst"><div><div class="lsv">4</div><div class="lsk">Labs</div></div><div><div class="lsv" style="font-size:14px">022–025</div><div class="lsk">Range</div></div><div><div class="lsv" style="font-size:14px;color:var(--teal)">M4 Pro</div><div class="lsk">Hardware</div></div></div></div>
+      <div class="ls"><div class="lsl">B</div><span class="kick">Series B</span><h3 style="margin-bottom:7px">OpenClaw</h3><p style="font-size:13px;color:var(--ink3)">End-to-end governed automation on Apple Silicon. ClawLaw install, boundary enforcement, escalation flow, composition detection, audit trail integrity, multi-agent contention.</p><div class="lst"><div><div class="lsv">7</div><div class="lsk">Labs</div></div><div><div class="lsv" style="font-size:14px">026–032</div><div class="lsk">Range</div></div><div><div class="lsv" style="font-size:14px;color:var(--teal)">ClawLaw</div><div class="lsk">Stack</div></div></div></div>
+      <div class="ls dim"><div class="lsl" style="color:var(--rule2)">C</div><span class="kick" style="color:var(--ink4)">Series C · Planned</span><h3 style="margin-bottom:7px">Prometheus</h3><p style="font-size:13px;color:var(--ink3)">Model drift detection and inference reliability as continuous MLOps discipline. Token throughput benchmarks, latency SLO definition, drift classification, alert routing from model metrics to on-call.</p><div class="lst"><div><div class="lsv" style="color:var(--ink4)">6</div><div class="lsk">Planned</div></div><div><div class="lsv" style="font-size:14px;color:var(--ink4)">033–038</div><div class="lsk">Range</div></div><div><div class="lsv" style="font-size:14px;color:var(--ink4)">Forge</div><div class="lsk">Substrate</div></div></div></div>
+    </div>
+  </div>
+</section>
+
+<div style="background:var(--paper2);padding:40px 0">
+  <div class="wrap">
+    <div class="rev">
+      <div class="sh" style="border-top:2px solid var(--ink);padding-top:7px">Darwin Series · Labs 022–025</div>
+      <div class="lr"><div class="lid">L-022</div><div><div class="lname">Baseline identity</div><div class="lhyp">A governed agent with a fixed identity prompt produces measurably consistent outputs across 100 runs.</div></div><div class="lstat d">Done</div></div>
+      <div class="lr"><div class="lid">L-023</div><div><div class="lname">Self-critique loop</div><div class="lhyp">An agent evaluating its own prior output improves quality scores without violating governance boundaries.</div></div><div class="lstat ac">Active</div></div>
+      <div class="lr"><div class="lid">L-024</div><div><div class="lname">Composition drift</div><div class="lhyp">Session composition state detects quality degradation before it reaches the output boundary.</div></div><div class="lstat p">Planned</div></div>
+      <div class="lr"><div class="lid">L-025</div><div><div class="lname">Recursive ceiling</div><div class="lhyp">Iterative self-improvement plateaus at a measurable point determined by model capacity and governance constraints.</div></div><div class="lstat p">Planned</div></div>
+      <div class="sh" style="border-top:1px solid var(--rule);padding-top:12px;margin-top:4px">OpenClaw Series · Labs 026–032</div>
+      <div class="lr"><div class="lid">L-026</div><div><div class="lname">ClawLaw install</div><div class="lhyp">Constitutional governance can be installed on a clean Mac Mini M4 Pro in under 30 minutes.</div></div><div class="lstat d">Done</div></div>
+      <div class="lr"><div class="lid">L-027</div><div><div class="lname">Boundary enforcement</div><div class="lhyp">The filesystem boundary constraint correctly denies all writes outside the mutable scope.</div></div><div class="lstat d">Done</div></div>
+      <div class="lr"><div class="lid">L-028</div><div><div class="lname">Escalation flow</div><div class="lhyp">Unknown network endpoints trigger ESCALATE verdicts that pause execution until principal review.</div></div><div class="lstat ac">Active</div></div>
+      <div class="lr"><div class="lid">L-029</div><div><div class="lname">Composition detection</div><div class="lhyp">The composition constraint detects boundary probe patterns after 3 sequential denials.</div></div><div class="lstat p">Planned</div></div>
+      <div class="lr"><div class="lid">L-030</div><div><div class="lname">Audit trail integrity</div><div class="lhyp">Replaying the audit log against the same initial state produces identical final state.</div></div><div class="lstat p">Planned</div></div>
+      <div class="lr"><div class="lid">L-031</div><div><div class="lname">Multi-agent contention</div><div class="lhyp">Two concurrent governed agents sharing the same governance layer produce no race conditions.</div></div><div class="lstat p">Planned</div></div>
+      <div class="lr"><div class="lid">L-032</div><div><div class="lname">Production benchmark</div><div class="lhyp">A governed 8-hour development session completes all tasks with zero governance-layer failures.</div></div><div class="lstat p">Planned</div></div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════
+     8. FIELD REPORTS
+     ══════════════════════════════════════ -->
+<section class="sec" id="reports">
+  <div class="wrap">
+    <div class="rev">
+      <span class="kick">Field Reports</span>
+      <h2 style="font-size:clamp(22px,3vw,36px);margin-bottom:8px">Structured lab notes. Dateable. Reproducible.</h2>
+      <p style="max-width:520px;color:var(--ink3);font-style:italic">You cannot govern what you cannot observe. You cannot observe what you don't record.</p>
+    </div>
+
+    <div class="fr rev" style="margin-top:24px">
+      <div class="frh"><div class="frd">2026-03-08</div><div class="frw">Mac Mini M4 Pro · 64GB Unified Memory</div></div>
+      <div class="frb">
+        <div class="frt">ClawLaw pre-commit gate: latency under real workload</div>
+        <div class="frg">
+          <div class="frc"><div class="frl">Hypothesis</div><p>The governance layer adds measurable but acceptable latency to the Claude-to-filesystem path on M4 Pro.</p></div>
+          <div class="frc"><div class="frl t">Method</div><p>200 sequential file-write actions through ClawLaw governance. Measured wall-clock time with and without governance layer across reads, writes, and shell executions in a typical development session.</p></div>
+          <div class="frc"><div class="frl">Results</div><p>Median: 3.2ms. P95: 8.1ms. P99: 14.7ms. Zero false positives. Two correct denials on boundary-probe patterns.</p></div>
+          <div class="frc"><div class="frl t">Observations</div><p>Governance overhead is invisible in practice. The two denials caught a path traversal and a hosts file modification — both genuine boundary violations. Composition tracer added 0.4ms average. Fail-closed default triggered once on a malformed action and blocked it correctly.</p></div>
+        </div>
+      </div>
+      <div class="frn"><div class="frnl">Next steps</div><p>Extend to 8-hour session benchmark. Add governance latency to Prometheus MLOps metrics. Test governance proxy on worker-02 with enforcement on M4 Pro across the distribution channel.</p></div>
+    </div>
+
+    <div class="fr rev">
+      <div class="frh"><div class="frd">2026-02-22</div><div class="frw">Mac Mini M4 Pro · 64GB Unified Memory</div></div>
+      <div class="frb">
+        <div class="frt">Llama 3 70B Q4_K_M on M4 Pro: does it fit?</div>
+        <div class="frg">
+          <div class="frc"><div class="frl">Hypothesis</div><p>The 70B model at Q4_K_M should fit in unified memory with acceptable generation speed.</p></div>
+          <div class="frc"><div class="frl t">Method</div><p>llama3:70b-instruct-q4_K_M via Ollama. Monitored memory pressure via Activity Monitor, measured tok/s on a 500-token generation task.</p></div>
+          <div class="frc"><div class="frl">Results</div><p>Loaded. Peak memory: 22.1GB. Generation: 4.2 tok/s. Swap: 0. Memory pressure: yellow but stable. Governance latency unchanged at 3.2ms median.</p></div>
+          <div class="frc"><div class="frl t">Observations</div><p>4.2 tok/s is too slow for interactive work. The 8B model at 38 tok/s remains the daily driver. The 70B is the governance test case: governance latency is negligible relative to generation time. Tier III with 192GB changes this equation — 70B at 38 tok/s with 150GB headroom.</p></div>
+        </div>
+      </div>
+      <div class="frn"><div class="frnl">Next steps</div><p>Run same benchmark on Tier III Mac Studio. Add tok/s to Prometheus MLOps metrics stack. Compare governance overhead across model sizes.</p></div>
+    </div>
+
+    <div class="fr rev">
+      <div class="frh"><div class="frd">2026-02-15</div><div class="frw">6× Mac Mini Intel i5 · K3s v1.28.4</div></div>
+      <div class="frb">
+        <div class="frt">K3s cluster: 30-day stability report</div>
+        <div class="frg">
+          <div class="frc"><div class="frl">Hypothesis</div><p>Six Intel Mac Minis running K3s can maintain 30 days of continuous uptime as a governance control plane.</p></div>
+          <div class="frc"><div class="frl t">Method</div><p>Monitored cluster health over 30 consecutive days. Tracked node availability, pod restarts, etcd leader elections, certificate rotation. No manual intervention.</p></div>
+          <div class="frc"><div class="frl">Results</div><p>Uptime: 100% all 6 nodes. Pod restarts: 2 (OOMKilled, misconfigured monitoring container). Etcd leader elections: 0 unexpected. Certificate rotation: auto day 22.</p></div>
+          <div class="frc"><div class="frl t">Observations</div><p>Remarkably stable. Averages 8W idle per node — the entire cluster draws less than a gaming PC. Main risk is thermal: office exceeded 28C twice, fan speeds increased, no throttling. Dedicated telemetry node (worker-05) isolation validated — observability remained stable throughout.</p></div>
+        </div>
+      </div>
+      <div class="frn"><div class="frnl">Next steps</div><p>Add thermal alerting on worker-05. Replace OOMKilled pod. Define thermal SLO. Validate worker-02 ClawLaw proxy deployment stability over same 30-day window.</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="rule"></div>
+
+
+<!-- ══════════════════════════════════════
+     9. SILICON ARC (history supports the argument)
+     ══════════════════════════════════════ -->
+<section class="sec" id="arc">
+  <div class="wrap">
+    <div class="rev">
+      <span class="kick">The Silicon Arc · 1984 → 2026</span>
+      <h2 style="font-size:clamp(22px,3vw,36px);margin-bottom:10px">From NeXT to Neural Engine.</h2>
+      <p style="max-width:560px;color:var(--ink3);font-style:italic">Apple's position in AI didn't appear with the M-series chips. It's the result of a forty-year arc. NeXT built the server DNA. The Mac Mini became the accidental infrastructure node. Apple Silicon converged CPU, GPU, and Neural Engine onto one die. The Forge is where that arc lands.</p>
+    </div>
+    <div class="arc-tl rev">
+      <div class="ae on" onclick="showEra('next')"><div class="aedot"></div><div class="aedates">1985–1997</div><div class="aename">NeXT</div></div>
+      <div class="ae" onclick="showEra('xserve')"><div class="aedot"></div><div class="aedates">1994–2006</div><div class="aename">Xserve</div></div>
+      <div class="ae" onclick="showEra('mini')"><div class="aedot"></div><div class="aedates">2005–2011</div><div class="aename">Mac Mini</div></div>
+      <div class="ae" onclick="showEra('intel')"><div class="aedot"></div><div class="aedates">2006–2020</div><div class="aename">Intel</div></div>
+      <div class="ae" onclick="showEra('mseries')"><div class="aedot"></div><div class="aedates">2020 →</div><div class="aename">M-series</div></div>
+    </div>
+    <div id="era-next" class="arc-p on rev">
+      <div><h3 style="margin-bottom:6px">The enterprise DNA</h3><p style="font-size:13px;color:var(--ink4);font-style:italic;margin-bottom:8px">CERN. Mach kernel. Unix foundations Apple still runs on.</p><p style="font-size:14px;color:var(--ink3)">NeXT powered Tim Berners-Lee's first web server at CERN in 1990. NeXTSTEP's Mach microkernel and BSD elements became macOS. Apple acquired NeXT for $427M in 1996 — bringing Unix server DNA that ships in every Mac today.</p><div class="asg"><div><div class="asl">Processor</div><div class="asv">Motorola 68030/68040</div></div><div><div class="asl">Key customers</div><div class="asv">CERN · NSA · Swiss Bank</div></div><div><div class="asl">Acquired</div><div class="asv">Dec 1996 · $427M</div></div><div><div class="asl">Relevance</div><div class="asv">Mach kernel in every Forge node</div></div></div></div>
+      <div><blockquote>The Mach kernel in every Intel Mac Mini running The Forge traces directly to a NeXT workstation in Geneva in 1990.</blockquote></div>
+    </div>
+    <div id="era-xserve" class="arc-p rev">
+      <div><h3 style="margin-bottom:6px">The server ambition</h3><p style="font-size:13px;color:var(--ink4);font-style:italic;margin-bottom:8px">1U rackmount. The enterprise play Apple abandoned.</p><p style="font-size:14px;color:var(--ink3)">Xserve ran in university clusters, government agencies, and production data centers. Discontinued in 2011, but the institutional memory of Apple hardware in server environments evolved into Mac Mini server configurations. The Forge carries that argument forward in a different form factor.</p><div class="asg"><div><div class="asl">Form factor</div><div class="asv">1U rackmount</div></div><div><div class="asl">Processor</div><div class="asv">G4 / G5 / Intel Xeon</div></div><div><div class="asl">Discontinued</div><div class="asv">January 31, 2011</div></div><div><div class="asl">Legacy</div><div class="asv">Mac Mini server configs followed</div></div></div></div>
+      <div><blockquote>Xserve proved Apple hardware could run in production. The Mac Mini cluster carries that institutional argument forward.</blockquote></div>
+    </div>
+    <div id="era-mini" class="arc-p rev">
+      <div><h3 style="margin-bottom:6px">The accidental server</h3><p style="font-size:13px;color:var(--ink4);font-style:italic;margin-bottom:8px">Macminicolo, 2005. The pattern that predates The Forge by 20 years.</p><p style="font-size:14px;color:var(--ink3)">Macminicolo launched in 2005, racking Mac Minis in a data center. The community discovered what Apple didn't advertise: the thermal envelope made it viable as always-on infrastructure. The Forge is that pattern taken seriously — real multi-node topology, specialized node roles, operational discipline.</p><div class="asg"><div><div class="asl">Idle power</div><div class="asv">~8–11W per node</div></div><div><div class="asl">Precedent</div><div class="asv">Macminicolo, 2005</div></div><div><div class="asl">Forge cluster</div><div class="asv">6 nodes · ~$250 each used</div></div><div><div class="asl">Total cluster draw</div><div class="asv">Less than a gaming PC</div></div></div></div>
+      <div><blockquote>The Mac Mini's power envelope was never designed for infrastructure. The infrastructure community adopted it anyway.</blockquote></div>
+    </div>
+    <div id="era-intel" class="arc-p rev">
+      <div><h3 style="margin-bottom:6px">The platform years</h3><p style="font-size:13px;color:var(--ink4);font-style:italic;margin-bottom:8px">Unix-on-Intel. The transition that made cross-platform tooling seamless.</p><p style="font-size:14px;color:var(--ink3)">The Intel transition made the Mac a genuine workstation for Linux-targeting work. Docker, Kubernetes tooling, the full Linux ecosystem became first-class macOS citizens. The six Intel Mac Minis running K3s in The Forge are the direct product of this era — affordable, well-understood x86 Linux nodes with Mac Mini's thermal advantages.</p><div class="asg"><div><div class="asl">Forge nodes</div><div class="asv">Core i5 · 16GB</div></div><div><div class="asl">OS</div><div class="asv">Ubuntu 22.04 LTS</div></div><div><div class="asl">Cluster</div><div class="asv">K3s · 1 control · 5 workers</div></div><div><div class="asl">Note</div><div class="asv">Darwin heritage in the practitioner</div></div></div></div>
+      <div><blockquote>The Darwin heritage is in the practitioner, not the nodes. The nodes run Linux. The cluster is governed by a system built on Apple Silicon.</blockquote></div>
+    </div>
+    <div id="era-mseries" class="arc-p rev">
+      <div><h3 style="margin-bottom:6px">The convergence point</h3><p style="font-size:13px;color:var(--ink4);font-style:italic;margin-bottom:8px">CPU · GPU · Neural Engine · unified memory. One die.</p><p style="font-size:14px;color:var(--ink3)">Apple Silicon eliminated the memory bandwidth bottleneck between CPU and GPU. For inference, this is architecturally significant: a 70B quantized model fits in the unified memory budget without memory copies between compute domains. The M4 Pro runs the ClawLaw enforcement gate alongside local inference — both on the same memory pool.</p><div class="asg"><div><div class="asl">Tier II node</div><div class="asv">M4 Pro · 64GB</div></div><div><div class="asl">Inference</div><div class="asv">Ollama · MLX · ANE</div></div><div><div class="asl">Governance</div><div class="asv">ClawLaw enforcement</div></div><div><div class="asl">Tier III node</div><div class="asv">Mac Studio · 192GB</div></div></div></div>
+      <div><blockquote>The Neural Engine is a purpose-built inference accelerator on the same die as the CPU. This is why governed edge inference is possible without cloud dependency.</blockquote></div>
+    </div>
+  </div>
+</section>
+
+<div class="rule"></div>
+
+
+<!-- ══════════════════════════════════════
+     10. WHY MAC MINIS + CROSS-LINKS
+     ══════════════════════════════════════ -->
+<section class="sec">
+  <div class="wrap">
+    <div class="stats rev">
+      <div class="sc"><div class="sv">11W</div><div class="sd">Idle power per node — 24/7 for less than a data center PDU</div></div>
+      <div class="sc"><div class="sv">~$250</div><div class="sd">Per node used — six-node cluster under $1,500</div></div>
+      <div class="sc"><div class="sv" style="font-size:20px">silent</div><div class="sd">No active cooling — viable in a living room, not a server room</div></div>
+    </div>
+    <div class="g3 rev" style="margin-top:44px">
+      <div class="ca"><div class="can">Terminal →</div><div class="cat">The hardware is what the terminal commands run on.</div><div class="cad">Same shell across all three architectures. Where the cluster is managed day to day.</div></div>
+      <div class="ca"><div class="can">Intelligence →</div><div class="cat">The hardware argument for edge AI.</div><div class="cad">Why Apple Silicon changes what's possible for governed inference without cloud dependency.</div></div>
+      <div class="ca"><div class="can">Developer →</div><div class="cat">Foundation Models on this hardware.</div><div class="cad">SwiftVector enforces governance here. The hardware constraints shape the code.</div></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="fi">
+    <div><div class="fb">macsweeney.tech · Silicon</div><div style="font-family:var(--mono);font-size:10px;color:var(--ink4);margin-top:4px">macsweeney@mac.com</div></div>
+    <ul class="fl"><li><a href="#">Home</a></li><li><a href="#">Terminal</a></li><li><a href="#">Intelligence</a></li><li><a href="#">Developer</a></li><li><a href="https://agentincommand.ai" target="_blank">agentincommand.ai ↗</a></li></ul>
+    <div class="fn">Three tiers. One governed platform.<br>Never trust an AI you can't lift.</div>
+  </div>
+</footer>
+
+
+<script>
+// Arc era switcher
+const eras = ['next','xserve','mini','intel','mseries'];
+function showEra(id) {
+  document.querySelectorAll('.ae').forEach(e=>e.classList.remove('on'));
+  document.querySelectorAll('.arc-p').forEach(e=>e.classList.remove('on'));
+  document.querySelectorAll('.ae')[eras.indexOf(id)].classList.add('on');
+  document.getElementById('era-'+id).classList.add('on');
+}
+
+// Tier I node inspector
+const nodeMap = {
+  ctrl01:'ctrl01', w01:'w01', w02:'w02', w03:'w03', w04:'w04', w05:'w05', w06:'w06'
+};
+function selNode(id) {
+  document.querySelectorAll('.node-cell').forEach(e=>{
+    e.classList.remove('sel','sel-t');
+  });
+  document.querySelectorAll('.detail-panel').forEach(e=>e.classList.remove('open'));
+  const nc = document.getElementById('nc-'+id);
+  if(nc) { nc.classList.add('sel'); if(id==='w05') nc.classList.add('sel-t'); }
+  const dp = document.getElementById('dp-'+id);
+  if(dp) dp.classList.add('open');
+}
+
+// Scroll reveal
+const ro = new IntersectionObserver((entries)=>{
+  entries.forEach((e,i)=>{
+    if(e.isIntersecting){
+      setTimeout(()=>e.target.classList.add('vis'), i*50);
+      ro.unobserve(e.target);
+    }
+  });
+},{threshold:0.06});
+document.querySelectorAll('.rev').forEach(el=>ro.observe(el));
+</script>
+</body>
+</html>
